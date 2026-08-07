@@ -79,8 +79,8 @@ Also included (kept for transparency, not because they're recommended):
 `dataset_builder.py`, `dataset_builder_v2.py`, `exp3_year_regression.py` —
 three earlier design iterations that failed for documented reasons
 (memorization collapse from insufficient corpus entropy; an
-out-of-distribution real-year probe). See the paper's §2.1 and §4.2/§3.3 for
-why each was abandoned and what replaced it.
+out-of-distribution real-year probe). See the paper's Appendix A and
+§3.2/§3.3 for why each was abandoned and what replaced it.
 
 **Checkpoints, raw training data, and extracted activations are not
 included in this repository** (they total several GB) — only the code and

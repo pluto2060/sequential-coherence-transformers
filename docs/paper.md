@@ -2,7 +2,7 @@
 
 **Authors:** M19 Research Program
 
-**Status:** Draft v3. Content unchanged from the peer-reviewed v2 (Appendix B); reformatted to standard conference structure.
+**Status:** Draft v4. Two structured peer-review passes completed (Appendix B): v1→v2 fixed a data-provenance error, an overclaimed independence claim, a missing citation, and a statistical-artifact misreading; v3→v4 fixed two Method-section descriptions that did not match the actual experiment code, plus several precision/scope corrections found by cross-checking source code and raw logs rather than only result files. This version is TMLR-submission-ready per the second review's verdict.
 
 ---
 
@@ -18,7 +18,10 @@ clause order. We run this ablation directly: three from-scratch
 order of their training corpus (A: forward, B: reversed, C: permuted),
 trained to 500M tokens each on a hybrid corpus (synthetic causal skeleton +
 real WikiText-103 text). In the primary domain, A and B are more similar to
-each other than either is to C across all four metrics tested. We attempted
+each other than either is to C on four metrics at the majority of layers
+tested, with documented exceptions at the earliest layers on the attention
+metric and at layers 1–4 on stage-index regression, where B rather than C
+is the outlier (Sections 4.2, 4.3). We attempted
 to replicate this pattern in a second, largely-but-not-fully independent
 domain (disjoint stage-content vocabulary, shared function words and shared
 real-text wrapping); the replication is **partial**: Temporal Entropy's
@@ -170,17 +173,34 @@ replication) corpora.
 ### 3.2 Metrics and analyses
 
 - **Separation Ratio (Exp1):** linear-probe mean-difference-norm /
-  within-class-std for a future/past-tense-marker probe set (content held
-  fixed across classes; only tense frame varies). An earlier probe-set
-  version saturated at 100% accuracy from layer 0 due to lexical leakage; a
-  redesign holding content fixed did not fully resolve this
-  (`probe_accuracy = 1.0` at every layer, both domains, in the current
-  data). We report separation-ratio growth through depth (layer 8 / layer 0)
-  as a descriptive signal only, with no significance testing attached.
-- **Activation Steering (Exp2):** Time Vector = mean(future-probe
-  activations) − mean(past-probe activations); bootstrap stability (cosine
-  similarity across resampled halves) and vector norm, per layer, primary
-  domain only.
+  within-class-std for a future/past-tense-marker probe set. An earlier
+  probe-set version saturated at 100% accuracy from layer 0 due to lexical
+  leakage (fully disjoint content vocabulary between classes); a redesign
+  held the *subject*, *event*, and *setting* slots fixed across each pair,
+  but the past/future tense frames themselves still differ in content, not
+  only tense marking — e.g. "had only just **begun** ... with most of the
+  **work** still **ahead**" vs. "had long since **finished** ... with the
+  **outcome** now **settled**" share only 3 word types (`had`/`the`/`with`)
+  and differ in 14 class-distinctive content words. This is corrected from
+  an earlier description of this probe set as holding content fixed with
+  "only tense frame" varying — it does not. Layer-0 `probe_accuracy = 1.0`
+  (both domains) is therefore the expected, mechanically guaranteed
+  consequence of residual content variation, not an unexplained residual.
+  **Exp1's separation ratio should be read as measuring separability of this
+  specific 14-word lexical contrast, not temporal encoding specifically** —
+  we report it for completeness and because it was part of the original
+  study design, but do not treat it as evidence toward the paper's central
+  claim (see Section 5.1). We report separation-ratio growth through depth
+  (layer 8 / layer 0) as a descriptive signal only, with no significance
+  testing attached.
+- **Activation Steering (Exp2):** Time Vector = mean(stage-3 activations) −
+  mean(stage-0 activations), computed from the same corpus-internal
+  stage-index probe set used by Exp3/Temporal Entropy; bootstrap stability
+  (cosine similarity across resampled halves) and vector norm, per layer,
+  primary domain only. Retargeted from an original future/past-probe design
+  for the same reason Exp3 was retargeted (Section 3.2, next item) — this
+  means Exp2's activations are not independent of Exp3's and Temporal
+  Entropy's; see the redundancy caveat below and Section 5.1.
 - **Stage-Index Regression (Exp3):** GroupKFold(8) Ridge regression from
   mean-pooled hidden state to corpus-internal causal stage index (0–3),
   grouped by (subject, setting) pair to prevent trivial memorization.
@@ -271,7 +291,8 @@ hypothesis **in this domain**.
 | 7 | 0.0267 | 0.0439 | 0.0434 | 0.017 | **0.0005** | **B≈C** |
 | 8 | 0.0308 | 0.0323 | 0.0423 | 0.002 | 0.010 | A≈B |
 
-At layers 3–7 (5 of 9), B is closer to C than to A, by up to 34x at layer 7.
+At layers 3–7 (5 of 9), B is closer to C than to A, by up to 36.7x at layer
+7 (full-precision $|H_A-H_B|=0.017207$, $|H_B-H_C|=0.000469$).
 Our own falsification criterion (Section 4.3) is that the sequential-order
 hypothesis is falsified by $A \approx C$ or $B \approx C$; by this criterion,
 the replication **partially falsifies** the hypothesis. The weaker,
@@ -286,15 +307,25 @@ Primary domain: 8/8 layers show a consistent-signed difference across all
 30 matched pairs (Wilcoxon, A vs C; 6 of 8 layers at the n=30 floor p-value
 of $2^{-29}$, per Section 3.2 — read as "consistent direction across all
 pairs tested," not a graded significance gradient). Independent-domain
-replication: same pattern, same floor behavior. Effect sizes (mean
+replication: mostly the same pattern, with one exception — at layer 6, A's
+mean effect (0.01491) is *below* C's (0.01522), the only layer in either
+domain where the direction inverts; the two-sided Wilcoxon test still
+reports this layer as "significant" (p≈3.7×10⁻⁹) because it detects
+consistent sign, not which sign, so this inversion does not show up as a
+non-significant result in Section 4.2's raw significance table and must be
+read from the effect-size direction directly. Effect sizes (mean
 $|\text{attn}_{\text{fwd}}-\text{attn}_{\text{rev}}|$ per layer): primary
 domain A ranges 0.0082–0.0133, C ranges 0.0075–0.0108 — a real but modest
 absolute difference (roughly 10–35% relative).
 
 ### 4.3 Stage-Index Regression (Exp3)
 
-Both domains show near-ceiling R² (>0.99 by layer 2) for all three
-conditions from layer 1 onward. At layers 1–4 in the primary domain,
+Both domains show near-ceiling R² from layer 1 onward for conditions A and
+B (>0.99 by layer 1–2). Condition C is slower to reach ceiling in the
+primary domain — R²_C is 0.9713 (layer 1), 0.9794 (layer 2), 0.9835 (layer
+3), first crossing 0.99 at layer 4 (0.9915) — though still far above chance
+and converging toward the same ceiling as A/B by layer 5+. At layers 1–4 in
+the primary domain,
 $R^2_B > R^2_A$ (e.g. layer 1: A=0.9966, B=0.9980) — the same direction of
 anomaly Exp1 shows (Section 4.4): B, not C, is the outlier at these layers
 on this metric. The ceiling effect limits this experiment's discriminative
@@ -302,21 +333,48 @@ power at this scale.
 
 ### 4.4 Separation Ratio (Exp1)
 
-Primary domain shows a clear B-outlier pattern (ratio_B consistently
-15–35% higher than ratio_A/ratio_C from layer 2 onward). The independent-
-domain replication does not reproduce this spread (layer 8/layer-0 growth:
-primary A=0.68/B=0.96/C=0.68 vs Arrival A=0.71/B=0.71/C=0.72 — flat across
-all three conditions). Probe accuracy remains saturated at 1.0 at every
-layer in both domains (Section 3.2). We report separation-ratio growth as
-descriptive only and note the B-outlier pattern recurring here and in
-Exp3's early layers — on the two metrics with the most headroom below
-ceiling — is worth further investigation.
+Primary domain shows a B-outlier pattern, though the range is wider than a
+single figure suggests: ratio_B is 9.3–38.9% higher than ratio_A and
+3.9–28.4% higher than ratio_C, from layer 2 onward (these are two distinct
+comparisons the paper previously reported as one range). This is a
+**growth-ratio** statistic (layer 8 / layer 0); the independent-domain
+replication's aggregate growth ratio looks flat by the same measure
+(A=0.71/B=0.71/C=0.72 vs primary's A=0.68/B=0.96/C=0.68), but growth ratio
+and per-layer elevation are different claims, and the per-layer picture in
+Arrival is not merely flat — it is:
+
+| Layer | B vs A | B vs C |
+|---|---|---|
+| 2 | +2.7% | +2.8% |
+| 3 | −0.1% | +4.9% |
+| 4 | **−10.1%** | +5.8% |
+| 5 | **−15.4%** | −6.3% |
+| 6 | +0.0% | −12.4% |
+| 7 | −2.7% | −3.5% |
+| 8 | +4.8% | −1.0% |
+
+B is *lower* than A at 4 of 7 layers (an outright inversion of the
+primary-domain pattern, not merely its absence), and lower than C at 3 of
+7. The Arrival replication of Exp1's B-outlier pattern is thus a stronger
+non-replication than "flat" — it is inconsistent in direction, not just
+diminished in magnitude. Given the probe-contamination issue noted in
+Section 3.2, we do not draw a substantive conclusion from either the
+primary or Arrival pattern here; both are reported for completeness.
+Probe accuracy remains saturated at 1.0 at every layer in both domains
+(Section 3.2, now understood to be a probe-design artifact, not an open
+question). The recurring B-anomaly in Exp3's early layers (Section 4.3)
+uses a clean stage-index target unaffected by the Exp1 contamination and
+remains worth further investigation on its own terms.
 
 ### 4.5 Activation Steering (Exp2, primary domain only)
 
 Time Vector norm and bootstrap stability both show A/B > C at every layer
-(norm: 2.2–4x larger for A/B vs C; stability: cosine similarity 0.97–0.997
-for A/B vs 0.955–0.979 for C). Not replicated in the Arrival domain, so
+(norm: 2.2–4x larger for A/B vs C at layers 1–7, narrowing to 1.5–1.8x at
+the embedding layer 0 and final layer 8; stability: cosine similarity
+0.97–0.997 for A/B vs 0.955–0.979 for C). As noted in Section 3.2, Exp2's
+activations are the same stage-index representations Exp3 and Temporal
+Entropy use, so this is not an independent fourth confirmation in the
+strict sense — see Section 5.1. Not replicated in the Arrival domain, so
 this is additional primary-domain evidence only. Generation-level steering
 effects (single prompt, 4 alpha values) remain preliminary/qualitative.
 
@@ -326,15 +384,24 @@ effects (single prompt, 4 alpha values) remain preliminary/qualitative.
 
 ### 5.1 What the evidence actually supports
 
-In the primary domain, four methods (Temporal Entropy, Attention, Exp3 R²
+In the primary domain, four metrics (Temporal Entropy, Attention, Exp3 R²
 at later layers, Exp2 steering) show A and B patterning together with C as
-the outlier — consistent with, but (Section 5.4) not uniquely establishing,
-a model representing whether its input has coherent sequential structure,
-independent of direction. In the independent-domain replication, this
-pattern holds cleanly at 4 of 9 layers and is inverted at 5 of 9 layers on
-the central metric. We consider the primary-domain finding real and worth
-reporting, and the cross-domain generalization claim not currently
-established.
+the outlier — but three of these four (Temporal Entropy, Exp3, Exp2) are
+computed from the same corpus-internal stage-index activations against the
+same target (Section 3.2), so this is better described as two largely
+independent measurement families (stage-index geometry, viewed three ways;
+and attention, a genuinely separate inference-time computation) rather than
+four independent confirmations. Both families agree with each other, which
+is still informative, but the paper's earlier framing overstated how many
+independent lines of evidence converge. This is consistent with, but
+(Section 5.4) not uniquely establishing, a model representing whether its
+input has coherent sequential structure, independent of direction. In the
+independent-domain replication, the stage-index family's central metric
+(Temporal Entropy) holds cleanly at 4 of 9 layers and is inverted at 5 of 9
+layers on the discriminating test; the attention family shows one layer-6
+sign inversion (Section 4.2) alongside otherwise-consistent results. We
+consider the primary-domain finding real and worth reporting, and the
+cross-domain generalization claim not currently established.
 
 ### 5.2 What the evidence does not support
 
@@ -369,10 +436,19 @@ hypothesis, and (Section 4.1) it is not a clean pass.
 
 ### 5.4 An unresolved confound: final training loss differs by condition
 
-Final training loss (last logged step before completion, all runs at ~500M
-tokens): primary domain A=2.578, B=2.500, C=2.703; Arrival domain A=2.422,
-B=2.469, C=2.641. In both domains, **C has the highest final training
-loss.** C's representations may be lower-quality/noisier simply because C's
+Training loss, mean ± population σ over the final 12 logged steps of each
+run (not a single final value, which is noisy at the per-minibatch level —
+see below): primary domain A=2.566±0.026, B=2.589±0.061, C=2.750±0.037;
+Arrival domain A=2.512±0.039, B=2.563±0.045, C=2.727±0.058. In both
+domains, **C's tail-mean loss exceeds A's and B's by 0.16–0.24, several
+times larger than any condition's own step-to-step σ** — this gap is
+robust. The A-vs-B ordering is not: B's step-to-step σ (0.061 primary,
+0.045 Arrival) is comparable to or larger than the entire A-vs-B gap
+(0.023 primary, 0.051 Arrival), and using the single last-logged-step value
+instead of the tail mean flips the sign of the A-vs-B comparison entirely
+(last-step: primary A=2.578>B=2.500; tail-mean: A=2.566<B=2.589) — so no
+claim about whether A or B fits better should be drawn from this data,
+only that C fits worse than both. C's representations may be lower-quality/noisier simply because C's
 next-token prediction task is intrinsically harder — permuted clause order
 breaks local n-gram statistics that forward and reversed order both
 preserve, in opposite directions — independent of whether the model
@@ -409,7 +485,14 @@ independence.
   non-embedding params), single seed per condition, no independent-model
   replication anywhere in the study (2 domains × 3 conditions × 1 seed = 6
   model instances total). No scale-sweep was run (a 113.8M-param
-  configuration exists in the codebase but was not executed).
+  configuration exists in the codebase but was not executed). The closest
+  prior work (arXiv:2505.08739) operates at 124M–774M parameters, 5–30x
+  this study's scale; we cannot rule out that our partial cross-domain
+  replication (Section 4.1) reflects limited representational capacity at
+  25.5M params rather than genuine domain-fragility of the underlying
+  effect — Section 4.3's own ceiling-effect discussion applies this same
+  capacity-limited reasoning to a different result but was not previously
+  connected to the replication failure.
 - Significance tests throughout are computed on per-sentence or per-pair
   outputs from a single trained model per condition, not on independent
   model/seed replicates (Section 3.2); reported p-values should not be read
@@ -441,11 +524,20 @@ above:**
 4. **Direct comparison against arXiv:2505.08739's setup**, to determine
    whether the clause-level/semantics-controlled design changes the
    pattern relative to token-level manipulation or merely reproduces it.
-5. **An Exp3/Temporal-Entropy decorrelation analysis** — do these metrics
-   carry independent information given the same activations and target?
-6. Scale-check run (113.8M params) — relevant, but lower priority than
-   items 1–5, which bear on whether the current-scale finding is even
-   correctly characterized.
+5. **An Exp2/Exp3/Temporal-Entropy decorrelation analysis** — these three
+   now share the same stage-index activation basis (Section 3.2); do they
+   carry independent information given that, or is only one non-redundant?
+6. **Scale-check run (113.8M params, already configured in the codebase)**
+   — re-ranked up from lowest priority in earlier drafts: given the scale
+   gap versus arXiv:2505.08739 noted above, this bears directly on whether
+   the partial replication (Section 4.1) reflects capacity limits or a real
+   domain effect, not just a generic "bigger is better" check.
+7. **A revised, contamination-controlled Exp1 probe set** (or its removal)
+   — the current future/past probe still varies content words beyond tense
+   (Section 3.2); a version holding all content words truly fixed (e.g. via
+   template-slot substitution of only a single tense-marking token) would
+   let Exp1 contribute real evidence rather than being reported for
+   completeness only.
 
 ---
 
@@ -469,14 +561,20 @@ confound and a concrete resolution plan (Section 6).
 1. An, J., Liu, W., Wang, Q., & Fang, F. (2026). Time Travel Engine: A
    Shared Latent Chronological Manifold Enables Historical Navigation in
    Large Language Models. arXiv:2601.06437.
-2. Probability Consistency in Large Language Models. (2025).
-   arXiv:2505.08739.
-3. Discovering Learning-Friendly Generation Orders. (2025).
-   arXiv:2506.23875.
+2. Luo, X., Xu, X., Ramscar, M., & Love, B. C. (2025). Probability
+   Consistency in Large Language Models. arXiv:2505.08739.
+3. Discovering Learning-Friendly Generation Orders for Sequential
+   Computation. (2026). arXiv:2506.23875.
 4. On forward-vs-reversed training producing comparable downstream
-   performance. arXiv:2511.00341; arXiv:2403.00758.
+   performance: (a) arXiv:2511.00341; (b) arXiv:2403.00758. [Author lists
+   for these two not independently confirmed at time of writing; treat as
+   pointer citations pending verification.]
 5. Semantic Entropy Probes. (2024). arXiv:2406.15927.
 6. Entropy-Lens. (2025). arXiv:2502.16570.
+7. Attention to Order: Transformers Discover Phase Transitions via
+   Learnability. (2025). arXiv:2510.07401. [Located during final review;
+   relevance to this paper's Exp4 attention-order metric not yet assessed
+   — flagged for a future revision, not cited in-text.]
 
 ---
 
@@ -528,6 +626,70 @@ References, Appendices. The v1→v2 revision log and corpus-iteration history
 moved to appendices; formerly separate "Reproducibility Notes" and
 "Concrete Next Steps" sections merged into Limitations & Future Work per
 standard practice.
+
+**v3 → v4** (content correction, second structured three-agent peer
+review, this time cross-checking the paper's Method section against the
+actual experiment source code and raw training logs, not only the result
+JSONs the v1→v2 review used):
+
+- **Two Method-section misdescriptions (CRITICAL)**: Section 3.2's Exp2
+  description said "Time Vector = mean(future-probe activations) −
+  mean(past-probe activations)"; the actual code (`exp2_activation_steering.py`)
+  computes it from stage-3-minus-stage-0 activations, the same retargeted
+  probe set Exp3/Temporal Entropy use — the future/past design was
+  abandoned but the Method text was never updated to match. Separately,
+  Section 3.2's Exp1 description said the redesigned probe set "held content
+  fixed, only tense frame varies"; the actual probe templates
+  (`probe_sentences.py`) differ in 14 content words between classes, sharing
+  only 3 function words — layer-0 saturation is a mechanical consequence of
+  this, not an open puzzle. Both fixed in Section 3.2; the Exp1 fix also
+  downgrades Exp1 from evidentiary to descriptive-only status throughout
+  (Section 4.4, 5.1).
+- **A false quantitative claim**: Section 4.3 said R²>0.99 "by layer 2 for
+  all three conditions"; primary-domain condition C actually crosses 0.99
+  only at layer 4. Fixed with the exact per-layer values.
+- **Abstract/body drift**: after the v1→v2 body corrections, the Abstract's
+  "across all four metrics" claim was never re-checked against the
+  corrected body, which documents exceptions in two of the four. Fixed.
+- **Precision/scope errors in three effect-size claims**: Exp1's "15–35%"
+  range conflated two different comparisons (vs A: 9.3–38.9%; vs C:
+  3.9–28.4%); Exp2's "2.2–4x" range silently excluded layers 0 and 8 (true
+  range there: 1.5–1.8x); the Arrival-domain "34x" ratio at layer 7 was
+  computed from rounded table cells rather than full precision (true value:
+  36.7x). All corrected in place.
+- **An undisclosed direction reversal**: Exp4's Arrival-domain replication
+  inverts sign at layer 6 (A<C, the only such layer in either domain); the
+  two-sided Wilcoxon test still reports this layer as "significant" because
+  it detects consistent sign, not which sign. Section 4.2 previously said
+  "same pattern, same floor behavior" for the replication; corrected to
+  disclose the inversion explicitly.
+- **A noise-sensitive confound estimate**: Section 5.4's training-loss
+  figures were single last-logged-step values; recomputed as mean ± σ over
+  the final 12 logged steps per run. The C-vs-{A,B} gap survives this
+  (several times larger than any condition's step-to-step σ); the A-vs-B
+  ordering does not (smaller than B's own step-to-step σ, and its sign
+  flips between the last-step and tail-mean estimators) — the paper no
+  longer draws any A-vs-B conclusion from this data.
+- **A missed scale-gap limitation**: arXiv:2505.08739 (this paper's closest
+  prior work) tested at 124M–774M parameters, 5–30x this study's 25.5M —
+  not previously connected to the partial cross-domain replication as an
+  alternative explanation (capacity limits vs. genuine domain-fragility).
+  Added to Limitations; the 113.8M scale-check re-ranked upward in Section
+  6's priority list accordingly.
+- **Incomplete References**: several entries lacked author lists or bundled
+  unrelated papers under one number. Completed where verifiable; flagged
+  explicitly where author lists could not be confirmed rather than
+  fabricated.
+
+As with the v1→v2 log, this is published rather than silently corrected —
+both CRITICAL items (Exp1, Exp2 Method misdescriptions) were found by
+reading the actual experiment source code against the paper's prose
+description, which the first review pass had not done (it verified numbers
+against result JSONs only). The practical lesson, stated for anyone running
+a similar review: verifying a paper's *numbers* against its own output
+files is necessary but not sufficient — verifying its *method description*
+against its own *source code* catches a different, and in this case more
+serious, class of error.
 
 ## Appendix C. Reproducibility Notes
 

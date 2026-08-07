@@ -2,20 +2,28 @@
 identical probe_sentence_set must be used across A/B/C, per model, so
 comparisons are not confounded by different evaluation content).
 
-CONTROLLED DESIGN (fixed after a caught methodology bug, see incident note
-below): FUTURE_PAST probes use the SAME event/content words in both the past-
-and future-framed sentence, varying ONLY the tense/temporal marker
-("had just begun" vs "had long since finished"). The first version varied
-whole lexical phrases between past/future classes (different content words
-entirely, near-zero token overlap) -- a linear probe hit 100% accuracy even
-on the raw embedding layer (before any transformer computation), proving it
-was a trivial bag-of-words classifier for "which phrase is this," not a real
-temporal-direction probe. This version controls for that confound: content is
-held fixed, only tense framing changes, so any probe signal reflects genuine
-temporal encoding rather than lexical identity.
+PARTIALLY CONTROLLED DESIGN (fixed after a caught methodology bug, see
+incident note below -- CORRECTION as of the M19 paper's v3->v4 revision:
+this docstring previously overclaimed the fix. See the actual PAST_FRAME/
+FUTURE_FRAME strings below): FUTURE_PAST probes hold the {subject}, {event},
+{setting} slots fixed between the past- and future-framed sentence in each
+pair, but the PAST_FRAME/FUTURE_FRAME templates themselves still differ in
+~14 content words (begun/finished, work/outcome, ahead/settled, etc.),
+sharing only 3 function words (had/the/with) -- this is NOT "only tense
+framing changes." The first (pre-this-file) version varied whole lexical
+phrases between past/future classes (different content words entirely,
+near-zero token overlap) -- a linear probe hit 100% accuracy even on the
+raw embedding layer, proving it was a trivial bag-of-words classifier, not
+a real temporal-direction probe. This version reduces but does not
+eliminate that confound: layer-0 saturation still occurs, and is the
+expected consequence of the residual content-word variation, not an open
+question. Any linear-probe-accuracy or separation-ratio signal from this
+probe set should be read as measuring separability of this specific lexical
+contrast, not temporal encoding specifically -- see M19 paper Section 3.2.
 
-  - FUTURE_PAST: binary future(1)/past(0) label, same event content in both
-    classes, tense-marker-only variation.
+  - FUTURE_PAST: binary future(1)/past(0) label; subject/event/setting slots
+    held fixed per pair, tense-frame templates NOT fully content-controlled
+    (see correction above).
   - YEAR_ANCHORED: sentences anchored to explicit years, WITHOUT the year
     itself appearing as a token in the probe text (R5 leakage guard from the
     roadmap Risk Register) -- for Exp3 (Year Regression).
