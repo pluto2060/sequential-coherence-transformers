@@ -1,0 +1,242 @@
+{
+  "stability": {
+    "A": [
+      {
+        "layer": 0,
+        "norm": 0.14404556155204773,
+        "stability_cos_sim": 0.9740635792181221,
+        "stability_std": 0.010410960716297359
+      },
+      {
+        "layer": 1,
+        "norm": 2.3269519805908203,
+        "stability_cos_sim": 0.9934436631407335,
+        "stability_std": 0.002241855897171855
+      },
+      {
+        "layer": 2,
+        "norm": 2.870849847793579,
+        "stability_cos_sim": 0.9943049009212008,
+        "stability_std": 0.002007594095291831
+      },
+      {
+        "layer": 3,
+        "norm": 3.314706563949585,
+        "stability_cos_sim": 0.9947723238118806,
+        "stability_std": 0.0018443754805346395
+      },
+      {
+        "layer": 4,
+        "norm": 3.7951488494873047,
+        "stability_cos_sim": 0.9948928857156152,
+        "stability_std": 0.001760629614886889
+      },
+      {
+        "layer": 5,
+        "norm": 4.207484722137451,
+        "stability_cos_sim": 0.9951246453995967,
+        "stability_std": 0.0017055024970096648
+      },
+      {
+        "layer": 6,
+        "norm": 4.595260143280029,
+        "stability_cos_sim": 0.9953304517429019,
+        "stability_std": 0.0016490275009984408
+      },
+      {
+        "layer": 7,
+        "norm": 4.902782440185547,
+        "stability_cos_sim": 0.9944365202261919,
+        "stability_std": 0.0021153116220563747
+      },
+      {
+        "layer": 8,
+        "norm": 4.695079326629639,
+        "stability_cos_sim": 0.9866096416505832,
+        "stability_std": 0.0052314744055001645
+      }
+    ],
+    "B": [
+      {
+        "layer": 0,
+        "norm": 0.15392957627773285,
+        "stability_cos_sim": 0.9762724933408318,
+        "stability_std": 0.009774930210228036
+      },
+      {
+        "layer": 1,
+        "norm": 3.138298273086548,
+        "stability_cos_sim": 0.9959665321064819,
+        "stability_std": 0.0013861601174792193
+      },
+      {
+        "layer": 2,
+        "norm": 4.048167705535889,
+        "stability_cos_sim": 0.9966918542000837,
+        "stability_std": 0.0011072482360806211
+      },
+      {
+        "layer": 3,
+        "norm": 5.242220878601074,
+        "stability_cos_sim": 0.9971553364201003,
+        "stability_std": 0.0009589426451093633
+      },
+      {
+        "layer": 4,
+        "norm": 5.870185852050781,
+        "stability_cos_sim": 0.9971688656905954,
+        "stability_std": 0.0009860433363112426
+      },
+      {
+        "layer": 5,
+        "norm": 6.257523059844971,
+        "stability_cos_sim": 0.9968359736928888,
+        "stability_std": 0.0011386079817772214
+      },
+      {
+        "layer": 6,
+        "norm": 6.509332656860352,
+        "stability_cos_sim": 0.9967440515565898,
+        "stability_std": 0.0011653072987173666
+      },
+      {
+        "layer": 7,
+        "norm": 6.819731712341309,
+        "stability_cos_sim": 0.9963783280235896,
+        "stability_std": 0.0013257122688503811
+      },
+      {
+        "layer": 8,
+        "norm": 4.946598052978516,
+        "stability_cos_sim": 0.9883466158684936,
+        "stability_std": 0.004094704417986464
+      }
+    ],
+    "C": [
+      {
+        "layer": 0,
+        "norm": 0.09359817951917648,
+        "stability_cos_sim": 0.9554218132314664,
+        "stability_std": 0.017265485094815194
+      },
+      {
+        "layer": 1,
+        "norm": 0.8737536072731018,
+        "stability_cos_sim": 0.970090113794069,
+        "stability_std": 0.009902395328387187
+      },
+      {
+        "layer": 2,
+        "norm": 1.096361756324768,
+        "stability_cos_sim": 0.9730233543146438,
+        "stability_std": 0.009647384612230865
+      },
+      {
+        "layer": 3,
+        "norm": 1.290738821029663,
+        "stability_cos_sim": 0.974148304526992,
+        "stability_std": 0.009080353816800908
+      },
+      {
+        "layer": 4,
+        "norm": 1.7166427373886108,
+        "stability_cos_sim": 0.9787268995190126,
+        "stability_std": 0.007895627242709142
+      },
+      {
+        "layer": 5,
+        "norm": 1.811197280883789,
+        "stability_cos_sim": 0.9764447350398546,
+        "stability_std": 0.008699987678907423
+      },
+      {
+        "layer": 6,
+        "norm": 1.8454031944274902,
+        "stability_cos_sim": 0.9743389628644522,
+        "stability_std": 0.009673200943690105
+      },
+      {
+        "layer": 7,
+        "norm": 2.00471568107605,
+        "stability_cos_sim": 0.9720027472519746,
+        "stability_std": 0.010233061471009434
+      },
+      {
+        "layer": 8,
+        "norm": 2.6988916397094727,
+        "stability_cos_sim": 0.9639759751705742,
+        "stability_std": 0.014181340590891081
+      }
+    ]
+  },
+  "steering": {
+    "A": [
+      {
+        "alpha": 0.0,
+        "generated": "s have been found to be the most common in the world . the family signaled the start of the",
+        "stage_score": -3
+      },
+      {
+        "alpha": 1.0,
+        "generated": "s have been found to be the most important of the metallic compounds . The most common compounds",
+        "stage_score": -1
+      },
+      {
+        "alpha": 2.0,
+        "generated": "s have been found to be more likely to be the same as the other two .The first",
+        "stage_score": -1
+      },
+      {
+        "alpha": 4.0,
+        "generated": "s have been able to use the term \" M @-@ type \" as a result of the M @-@",
+        "stage_score": -1
+      }
+    ],
+    "B": [
+      {
+        "alpha": 0.0,
+        "generated": "s of the University of Michigan .The first home media release of \" The Last Tree \"",
+        "stage_score": -2
+      },
+      {
+        "alpha": 1.0,
+        "generated": "s of the University of Michigan , Michigan , and Michigan .The first home media release of \"",
+        "stage_score": -2
+      },
+      {
+        "alpha": 2.0,
+        "generated": "s have been able to study the theory of the theory of the theory of the theory of the theory",
+        "stage_score": -2
+      },
+      {
+        "alpha": 4.0,
+        "generated": "s , and the University of Michigan . the committee reached a conclusion that reshaped what came next in a",
+        "stage_score": 6
+      }
+    ],
+    "C": [
+      {
+        "alpha": 0.0,
+        "generated": "s , and the University of Chicago , California , and the University of California , California , California ,",
+        "stage_score": -1
+      },
+      {
+        "alpha": 1.0,
+        "generated": "s , and the University of Chicago , California , and the University of Chicago , California .The",
+        "stage_score": -1
+      },
+      {
+        "alpha": 2.0,
+        "generated": "s , and the P.A.R. , the first of the P.R.R",
+        "stage_score": -2
+      },
+      {
+        "alpha": 4.0,
+        "generated": "s , and the latter , as well as the other two .The first home media release of",
+        "stage_score": -2
+      }
+    ]
+  },
+  "steering_layer": 4,
+  "note": "Time Vector retargeted to corpus-internal stage-index (late-stage minus early-stage), consistent with the Exp3/Temporal-Entropy redesigns."
+}

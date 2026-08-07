@@ -1,0 +1,412 @@
+{
+  "n_samples": 640,
+  "chance_level": 0.5,
+  "per_layer": [
+    {
+      "layer": 0,
+      "ratio_A": 30.34717723881701,
+      "ratio_B": 31.716325781172042,
+      "ratio_C": 31.51098648823947,
+      "ratio_B_over_A": 1.0451161744494561,
+      "ratio_C_over_A": 1.0383498353162757,
+      "probe_acc_A": 1.0,
+      "probe_acc_B": 1.0,
+      "probe_acc_C": 1.0
+    },
+    {
+      "layer": 1,
+      "ratio_A": 27.228518652154296,
+      "ratio_B": 28.644784933558945,
+      "ratio_C": 29.100853730346337,
+      "ratio_B_over_A": 1.0520140775742346,
+      "ratio_C_over_A": 1.0687637510549588,
+      "probe_acc_A": 1.0,
+      "probe_acc_B": 1.0,
+      "probe_acc_C": 1.0
+    },
+    {
+      "layer": 2,
+      "ratio_A": 28.031824116399523,
+      "ratio_B": 28.78048265413147,
+      "ratio_C": 28.004988676739504,
+      "ratio_B_over_A": 1.0267074498835043,
+      "ratio_C_over_A": 0.9990426795078127,
+      "probe_acc_A": 1.0,
+      "probe_acc_B": 1.0,
+      "probe_acc_C": 1.0
+    },
+    {
+      "layer": 3,
+      "ratio_A": 28.4071646839552,
+      "ratio_B": 28.38357276518967,
+      "ratio_C": 27.05702031968928,
+      "ratio_B_over_A": 0.9991695081495107,
+      "ratio_C_over_A": 0.9524716958103001,
+      "probe_acc_A": 1.0,
+      "probe_acc_B": 1.0,
+      "probe_acc_C": 1.0
+    },
+    {
+      "layer": 4,
+      "ratio_A": 31.52409573645721,
+      "ratio_B": 28.353184578117865,
+      "ratio_C": 26.78893888829912,
+      "ratio_B_over_A": 0.8994130970528609,
+      "ratio_C_over_A": 0.8497924607340301,
+      "probe_acc_A": 1.0,
+      "probe_acc_B": 1.0,
+      "probe_acc_C": 1.0
+    },
+    {
+      "layer": 5,
+      "ratio_A": 31.811101609501858,
+      "ratio_B": 26.911079197781238,
+      "ratio_C": 28.716463359359746,
+      "ratio_B_over_A": 0.8459650196377669,
+      "ratio_C_over_A": 0.9027182935023617,
+      "probe_acc_A": 1.0,
+      "probe_acc_B": 1.0,
+      "probe_acc_C": 1.0
+    },
+    {
+      "layer": 6,
+      "ratio_A": 27.20814370451921,
+      "ratio_B": 27.220307796089436,
+      "ratio_C": 31.074396003377696,
+      "ratio_B_over_A": 1.0004470753941295,
+      "ratio_C_over_A": 1.1420990840406475,
+      "probe_acc_A": 1.0,
+      "probe_acc_B": 1.0,
+      "probe_acc_C": 1.0
+    },
+    {
+      "layer": 7,
+      "ratio_A": 26.80655690613796,
+      "ratio_B": 26.084418839378984,
+      "ratio_C": 27.02050674679382,
+      "ratio_B_over_A": 0.9730611406273655,
+      "ratio_C_over_A": 1.0079812503114443,
+      "probe_acc_A": 1.0,
+      "probe_acc_B": 1.0,
+      "probe_acc_C": 1.0
+    },
+    {
+      "layer": 8,
+      "ratio_A": 21.568560742201996,
+      "ratio_B": 22.596724136426772,
+      "ratio_C": 22.815422497692293,
+      "ratio_B_over_A": 1.0476695411675303,
+      "ratio_C_over_A": 1.0578092238232026,
+      "probe_acc_A": 1.0,
+      "probe_acc_B": 1.0,
+      "probe_acc_C": 1.0
+    }
+  ],
+  "raw_results": {
+    "A": [
+      {
+        "dataset_id": "A",
+        "layer_idx": 0,
+        "pc1_explained_variance": 0.31492894887924194,
+        "probe_accuracy": 1.0,
+        "probe_accuracy_std": 0.0,
+        "chance_level": 0.5,
+        "separation_norm": 0.1474575400352478,
+        "within_class_std": 0.004859019963366977,
+        "separation_ratio": 30.34717723881701
+      },
+      {
+        "dataset_id": "A",
+        "layer_idx": 1,
+        "pc1_explained_variance": 0.27097398042678833,
+        "probe_accuracy": 1.0,
+        "probe_accuracy_std": 0.0,
+        "chance_level": 0.5,
+        "separation_norm": 1.278236746788025,
+        "within_class_std": 0.04694477739011674,
+        "separation_ratio": 27.228518652154296
+      },
+      {
+        "dataset_id": "A",
+        "layer_idx": 2,
+        "pc1_explained_variance": 0.2814757227897644,
+        "probe_accuracy": 1.0,
+        "probe_accuracy_std": 0.0,
+        "chance_level": 0.5,
+        "separation_norm": 1.5932575464248657,
+        "within_class_std": 0.05683745516556515,
+        "separation_ratio": 28.031824116399523
+      },
+      {
+        "dataset_id": "A",
+        "layer_idx": 3,
+        "pc1_explained_variance": 0.28683722019195557,
+        "probe_accuracy": 1.0,
+        "probe_accuracy_std": 0.0,
+        "chance_level": 0.5,
+        "separation_norm": 1.9172419309616089,
+        "within_class_std": 0.06749149210390913,
+        "separation_ratio": 28.4071646839552
+      },
+      {
+        "dataset_id": "A",
+        "layer_idx": 4,
+        "pc1_explained_variance": 0.329961895942688,
+        "probe_accuracy": 1.0,
+        "probe_accuracy_std": 0.0,
+        "chance_level": 0.5,
+        "separation_norm": 2.43652606010437,
+        "within_class_std": 0.07729091043479351,
+        "separation_ratio": 31.52409573645721
+      },
+      {
+        "dataset_id": "A",
+        "layer_idx": 5,
+        "pc1_explained_variance": 0.3346329927444458,
+        "probe_accuracy": 1.0,
+        "probe_accuracy_std": 0.0,
+        "chance_level": 0.5,
+        "separation_norm": 2.582472085952759,
+        "within_class_std": 0.0811814729855625,
+        "separation_ratio": 31.811101609501858
+      },
+      {
+        "dataset_id": "A",
+        "layer_idx": 6,
+        "pc1_explained_variance": 0.2699354290962219,
+        "probe_accuracy": 1.0,
+        "probe_accuracy_std": 0.0,
+        "chance_level": 0.5,
+        "separation_norm": 2.8283259868621826,
+        "within_class_std": 0.10395144988860097,
+        "separation_ratio": 27.20814370451921
+      },
+      {
+        "dataset_id": "A",
+        "layer_idx": 7,
+        "pc1_explained_variance": 0.2658621668815613,
+        "probe_accuracy": 1.0,
+        "probe_accuracy_std": 0.0,
+        "chance_level": 0.5,
+        "separation_norm": 3.3370797634124756,
+        "within_class_std": 0.12448744443746063,
+        "separation_ratio": 26.80655690613796
+      },
+      {
+        "dataset_id": "A",
+        "layer_idx": 8,
+        "pc1_explained_variance": 0.1925373524427414,
+        "probe_accuracy": 1.0,
+        "probe_accuracy_std": 0.0,
+        "chance_level": 0.5,
+        "separation_norm": 4.070802211761475,
+        "within_class_std": 0.1887377771942086,
+        "separation_ratio": 21.568560742201996
+      }
+    ],
+    "B": [
+      {
+        "dataset_id": "B",
+        "layer_idx": 0,
+        "pc1_explained_variance": 0.3328879773616791,
+        "probe_accuracy": 1.0,
+        "probe_accuracy_std": 0.0,
+        "chance_level": 0.5,
+        "separation_norm": 0.15162545442581177,
+        "within_class_std": 0.004780675273420925,
+        "separation_ratio": 31.716325781172042
+      },
+      {
+        "dataset_id": "B",
+        "layer_idx": 1,
+        "pc1_explained_variance": 0.29528525471687317,
+        "probe_accuracy": 1.0,
+        "probe_accuracy_std": 0.0,
+        "chance_level": 0.5,
+        "separation_norm": 1.2405226230621338,
+        "within_class_std": 0.04330710200615935,
+        "separation_ratio": 28.644784933558945
+      },
+      {
+        "dataset_id": "B",
+        "layer_idx": 2,
+        "pc1_explained_variance": 0.2977718114852905,
+        "probe_accuracy": 1.0,
+        "probe_accuracy_std": 0.0,
+        "chance_level": 0.5,
+        "separation_norm": 1.374497413635254,
+        "within_class_std": 0.04775796952932418,
+        "separation_ratio": 28.78048265413147
+      },
+      {
+        "dataset_id": "B",
+        "layer_idx": 3,
+        "pc1_explained_variance": 0.2929908335208893,
+        "probe_accuracy": 1.0,
+        "probe_accuracy_std": 0.0,
+        "chance_level": 0.5,
+        "separation_norm": 1.413313627243042,
+        "within_class_std": 0.0497933660055779,
+        "separation_ratio": 28.38357276518967
+      },
+      {
+        "dataset_id": "B",
+        "layer_idx": 4,
+        "pc1_explained_variance": 0.29397284984588623,
+        "probe_accuracy": 1.0,
+        "probe_accuracy_std": 0.0,
+        "chance_level": 0.5,
+        "separation_norm": 1.587514877319336,
+        "within_class_std": 0.055990707955413666,
+        "separation_ratio": 28.353184578117865
+      },
+      {
+        "dataset_id": "B",
+        "layer_idx": 5,
+        "pc1_explained_variance": 0.26845988631248474,
+        "probe_accuracy": 1.0,
+        "probe_accuracy_std": 0.0,
+        "chance_level": 0.5,
+        "separation_norm": 1.8788336515426636,
+        "within_class_std": 0.06981636216571982,
+        "separation_ratio": 26.911079197781238
+      },
+      {
+        "dataset_id": "B",
+        "layer_idx": 6,
+        "pc1_explained_variance": 0.2714627981185913,
+        "probe_accuracy": 1.0,
+        "probe_accuracy_std": 0.0,
+        "chance_level": 0.5,
+        "separation_norm": 2.2956647872924805,
+        "within_class_std": 0.08433647424156915,
+        "separation_ratio": 27.220307796089436
+      },
+      {
+        "dataset_id": "B",
+        "layer_idx": 7,
+        "pc1_explained_variance": 0.25538453459739685,
+        "probe_accuracy": 1.0,
+        "probe_accuracy_std": 0.0,
+        "chance_level": 0.5,
+        "separation_norm": 2.4944682121276855,
+        "within_class_std": 0.09563058420001486,
+        "separation_ratio": 26.084418839378984
+      },
+      {
+        "dataset_id": "B",
+        "layer_idx": 8,
+        "pc1_explained_variance": 0.20826078951358795,
+        "probe_accuracy": 1.0,
+        "probe_accuracy_std": 0.0,
+        "chance_level": 0.5,
+        "separation_norm": 3.8734591007232666,
+        "within_class_std": 0.1714168424297885,
+        "separation_ratio": 22.596724136426772
+      }
+    ],
+    "C": [
+      {
+        "dataset_id": "C",
+        "layer_idx": 0,
+        "pc1_explained_variance": 0.32962533831596375,
+        "probe_accuracy": 1.0,
+        "probe_accuracy_std": 0.0,
+        "chance_level": 0.5,
+        "separation_norm": 0.15493497252464294,
+        "within_class_std": 0.004916855668179978,
+        "separation_ratio": 31.51098648823947
+      },
+      {
+        "dataset_id": "C",
+        "layer_idx": 1,
+        "pc1_explained_variance": 0.2966090440750122,
+        "probe_accuracy": 1.0,
+        "probe_accuracy_std": 0.0,
+        "chance_level": 0.5,
+        "separation_norm": 1.4011504650115967,
+        "within_class_std": 0.048148087956281456,
+        "separation_ratio": 29.100853730346337
+      },
+      {
+        "dataset_id": "C",
+        "layer_idx": 2,
+        "pc1_explained_variance": 0.280347615480423,
+        "probe_accuracy": 1.0,
+        "probe_accuracy_std": 0.0,
+        "chance_level": 0.5,
+        "separation_norm": 1.5463969707489014,
+        "within_class_std": 0.05521862510279513,
+        "separation_ratio": 28.004988676739504
+      },
+      {
+        "dataset_id": "C",
+        "layer_idx": 3,
+        "pc1_explained_variance": 0.26721271872520447,
+        "probe_accuracy": 1.0,
+        "probe_accuracy_std": 0.0,
+        "chance_level": 0.5,
+        "separation_norm": 1.963712215423584,
+        "within_class_std": 0.07257680972337516,
+        "separation_ratio": 27.05702031968928
+      },
+      {
+        "dataset_id": "C",
+        "layer_idx": 4,
+        "pc1_explained_variance": 0.2630155086517334,
+        "probe_accuracy": 1.0,
+        "probe_accuracy_std": 0.0,
+        "chance_level": 0.5,
+        "separation_norm": 2.3170719146728516,
+        "within_class_std": 0.08649360560096327,
+        "separation_ratio": 26.78893888829912
+      },
+      {
+        "dataset_id": "C",
+        "layer_idx": 5,
+        "pc1_explained_variance": 0.2902035713195801,
+        "probe_accuracy": 1.0,
+        "probe_accuracy_std": 0.0,
+        "chance_level": 0.5,
+        "separation_norm": 2.5934202671051025,
+        "within_class_std": 0.09031126969400331,
+        "separation_ratio": 28.716463359359746
+      },
+      {
+        "dataset_id": "C",
+        "layer_idx": 6,
+        "pc1_explained_variance": 0.32528597116470337,
+        "probe_accuracy": 1.0,
+        "probe_accuracy_std": 0.0,
+        "chance_level": 0.5,
+        "separation_norm": 3.045966625213623,
+        "within_class_std": 0.09802174835136089,
+        "separation_ratio": 31.074396003377696
+      },
+      {
+        "dataset_id": "C",
+        "layer_idx": 7,
+        "pc1_explained_variance": 0.2695123255252838,
+        "probe_accuracy": 1.0,
+        "probe_accuracy_std": 0.0,
+        "chance_level": 0.5,
+        "separation_norm": 3.5393996238708496,
+        "within_class_std": 0.1309893873211991,
+        "separation_ratio": 27.02050674679382
+      },
+      {
+        "dataset_id": "C",
+        "layer_idx": 8,
+        "pc1_explained_variance": 0.2250881940126419,
+        "probe_accuracy": 1.0,
+        "probe_accuracy_std": 0.0,
+        "chance_level": 0.5,
+        "separation_norm": 4.295334339141846,
+        "within_class_std": 0.1882645100951475,
+        "separation_ratio": 22.815422497692293
+      }
+    ]
+  },
+  "domain": "arrival",
+  "caveat": "probe_accuracy is saturated at 1.0 from layer 0 due to lexical leakage in the tense-marker tokens themselves (unavoidable for any lexically-anchored probe under mean pooling) -- separation_ratio is the informative metric"
+}
