@@ -11,6 +11,10 @@
 \usepackage{booktabs}
 \usepackage{longtable}
 
+% Pandoc's compact-list macro, undefined by default outside pandoc's own template
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
 \title{Sequential Coherence, Not Temporal Direction: A Controlled Replication and Extension of Order-Sensitivity Effects in From-Scratch Transformers}
 
 % Authors intentionally omitted for double-blind review, per TMLR policy
@@ -43,7 +47,7 @@ real-text wrapping); the replication is \textbf{partial}: Temporal Entropy's
 weaker directional test (\(H_A < H_C\)) holds at 9/9 layers in both domains,
 but the stronger, actually-discriminating test our hypothesis requires (A
 and B closer to each other than either is to C) holds at only 4/9 Arrival
-layers. We further find that a near-identical forward≈backward-vs-permuted
+layers. We further find that a near-identical forward$\approx$backward-vs-permuted
 entropy asymmetry was already reported by concurrent work (arXiv:2505.08739,
 2025) at the token level; our contribution narrows to a from-scratch,
 clause-level, semantics-held-constant version of that same test. We report
@@ -132,7 +136,7 @@ Large Language Models,'' 2025), which reports that ``models trained on forward
 and backward token orders show similar entropy patterns, while models
 trained on permuted token order exhibit much higher and more divergent
 entropy, especially in early to middle layers'' --- at the level of the
-underlying phenomenon (forward≈backward, permuted diverges, entropy metric,
+underlying phenomenon (forward$\approx$backward, permuted diverges, entropy metric,
 early-to-middle-layer concentration), this is substantially the same finding
 as this study's headline result. We were unaware of this paper while running
 our experiments and are disclosing it here rather than presenting our result
@@ -162,7 +166,7 @@ stage-identity target, not the entropy-probing technique itself.
 \subsection{3.1 Controlled causal design}\label{controlled-causal-design}}
 
 Three GPT-2-architecture models (n\_embd=512, n\_layer=8, n\_head=8, 25.5M
-non-embedding params; Chinchilla ratio ≈19.8, within the normal 15--25:1
+non-embedding params; Chinchilla ratio $\approx$19.8, within the normal 15--25:1
 replication range for the canonical 20:1 ratio) were trained from random
 initialization, identical in every hyperparameter, differing only in the
 clause order of their training corpus:
@@ -171,7 +175,7 @@ clause order of their training corpus:
 \tightlist
 \item
   \textbf{Dataset A} (forward): causal-chain clauses in natural order
-  (trigger → spread → peak → aftermath).
+  (trigger $\rightarrow$ spread $\rightarrow$ peak $\rightarrow$ aftermath).
 \item
   \textbf{Dataset B} (reversed): the same clause content, order reversed.
 \item
@@ -231,7 +235,7 @@ replication) corpora.
   (layer 8 / layer 0) as a descriptive signal only, with no significance
   testing attached.
 \item
-  \textbf{Activation Steering (Exp2):} Time Vector = mean(stage-3 activations) −
+  \textbf{Activation Steering (Exp2):} Time Vector = mean(stage-3 activations) -
   mean(stage-0 activations), computed from the same corpus-internal
   stage-index probe set used by Exp3/Temporal Entropy; bootstrap stability
   (cosine similarity across resampled halves) and vector norm, per layer,
@@ -266,7 +270,7 @@ replication) corpora.
   should be read as ``this model's per-sentence entropy distribution for A
   differs measurably from its distribution for C,'' not as evidence the
   effect would replicate across random seeds --- no seed-level replication was
-  run (Section 5.4). This metric and Exp3's R² are computed from the same
+  run (Section 5.4). This metric and Exp3's R$^2$ are computed from the same
   activations against the same target with the same grouping; entropy is a
   related, non-identical transform of linear separability, and the two
   metrics rank A/B/C identically in our data --- we do not claim Temporal
@@ -332,15 +336,15 @@ hypothesis \textbf{in this domain}.
 Layer & \(H_A\) & \(H_B\) & \(H_C\) & \(\|H_A-H_B\|\) & \(\|H_B-H_C\|\) & Closer pair\tabularnewline
 \midrule
 \endhead
-0 & 1.1691 & 1.1854 & 1.2520 & 0.016 & 0.067 & A≈B\tabularnewline
-1 & 0.0762 & 0.0867 & 0.1284 & 0.011 & 0.042 & A≈B\tabularnewline
-2 & 0.0528 & 0.0719 & 0.1025 & 0.019 & 0.031 & A≈B\tabularnewline
-3 & 0.0378 & 0.0686 & 0.0734 & 0.031 & \textbf{0.005} & \textbf{B≈C}\tabularnewline
-4 & 0.0309 & 0.0592 & 0.0581 & 0.028 & \textbf{0.001} & \textbf{B≈C}\tabularnewline
-5 & 0.0301 & 0.0497 & 0.0513 & 0.020 & \textbf{0.002} & \textbf{B≈C}\tabularnewline
-6 & 0.0294 & 0.0462 & 0.0477 & 0.017 & \textbf{0.001} & \textbf{B≈C}\tabularnewline
-7 & 0.0267 & 0.0439 & 0.0434 & 0.017 & \textbf{0.0005} & \textbf{B≈C}\tabularnewline
-8 & 0.0308 & 0.0323 & 0.0423 & 0.002 & 0.010 & A≈B\tabularnewline
+0 & 1.1691 & 1.1854 & 1.2520 & 0.016 & 0.067 & A$\approx$B\tabularnewline
+1 & 0.0762 & 0.0867 & 0.1284 & 0.011 & 0.042 & A$\approx$B\tabularnewline
+2 & 0.0528 & 0.0719 & 0.1025 & 0.019 & 0.031 & A$\approx$B\tabularnewline
+3 & 0.0378 & 0.0686 & 0.0734 & 0.031 & \textbf{0.005} & \textbf{B$\approx$C}\tabularnewline
+4 & 0.0309 & 0.0592 & 0.0581 & 0.028 & \textbf{0.001} & \textbf{B$\approx$C}\tabularnewline
+5 & 0.0301 & 0.0497 & 0.0513 & 0.020 & \textbf{0.002} & \textbf{B$\approx$C}\tabularnewline
+6 & 0.0294 & 0.0462 & 0.0477 & 0.017 & \textbf{0.001} & \textbf{B$\approx$C}\tabularnewline
+7 & 0.0267 & 0.0439 & 0.0434 & 0.017 & \textbf{0.0005} & \textbf{B$\approx$C}\tabularnewline
+8 & 0.0308 & 0.0323 & 0.0423 & 0.002 & 0.010 & A$\approx$B\tabularnewline
 \bottomrule
 \end{longtable}
 
@@ -351,7 +355,7 @@ hypothesis is falsified by \(A \approx C\) or \(B \approx C\); by this criterion
 the replication \textbf{partially falsifies} the hypothesis. The weaker,
 frequently-cited test (\(H_A < H_C\), 9/9 layers) rules out the strictly
 stronger directional-time prediction but does not discriminate between
-``A≈B, C outlier'' (our hypothesis) and ``A alone is low-entropy, B drifts
+``A$\approx$B, C outlier'' (our hypothesis) and ``A alone is low-entropy, B drifts
 toward C'' --- a pattern the data is equally consistent with at 5 of 9 layers.
 
 \hypertarget{attention-order-sensitivity-exp4}{%
@@ -364,7 +368,7 @@ pairs tested,'' not a graded significance gradient). Independent-domain
 replication: mostly the same pattern, with one exception --- at layer 6, A's
 mean effect (0.01491) is \emph{below} C's (0.01522), the only layer in either
 domain where the direction inverts; the two-sided Wilcoxon test still
-reports this layer as ``significant'' (p≈3.7×10⁻⁹) because it detects
+reports this layer as ``significant'' (p$\approx$3.7$\times 10$$^{-9}$) because it detects
 consistent sign, not which sign, so this inversion does not show up as a
 non-significant result in Section 4.2's raw significance table and must be
 read from the effect-size direction directly. Effect sizes (mean
@@ -375,9 +379,9 @@ absolute difference (roughly 10--35\% relative).
 \hypertarget{stage-index-regression-exp3}{%
 \subsection{4.3 Stage-Index Regression (Exp3)}\label{stage-index-regression-exp3}}
 
-Both domains show near-ceiling R² from layer 1 onward for conditions A and
+Both domains show near-ceiling R$^2$ from layer 1 onward for conditions A and
 B (\textgreater0.99 by layer 1--2). Condition C is slower to reach ceiling in the
-primary domain --- R²\_C is 0.9713 (layer 1), 0.9794 (layer 2), 0.9835 (layer
+primary domain --- R$^2$\_C is 0.9713 (layer 1), 0.9794 (layer 2), 0.9835 (layer
 3), first crossing 0.99 at layer 4 (0.9915) --- though still far above chance
 and converging toward the same ceiling as A/B by layer 5+. At layers 1--4 in
 the primary domain,
@@ -405,12 +409,12 @@ Layer & B vs A & B vs C\tabularnewline
 \midrule
 \endhead
 2 & +2.7\% & +2.8\%\tabularnewline
-3 & −0.1\% & +4.9\%\tabularnewline
-4 & \textbf{−10.1\%} & +5.8\%\tabularnewline
-5 & \textbf{−15.4\%} & −6.3\%\tabularnewline
-6 & +0.0\% & −12.4\%\tabularnewline
-7 & −2.7\% & −3.5\%\tabularnewline
-8 & +4.8\% & −1.0\%\tabularnewline
+3 & -0.1\% & +4.9\%\tabularnewline
+4 & \textbf{-10.1\%} & +5.8\%\tabularnewline
+5 & \textbf{-15.4\%} & -6.3\%\tabularnewline
+6 & +0.0\% & -12.4\%\tabularnewline
+7 & -2.7\% & -3.5\%\tabularnewline
+8 & +4.8\% & -1.0\%\tabularnewline
 \bottomrule
 \end{longtable}
 
@@ -448,7 +452,7 @@ effects (single prompt, 4 alpha values) remain preliminary/qualitative.
 \hypertarget{what-the-evidence-actually-supports}{%
 \subsection{5.1 What the evidence actually supports}\label{what-the-evidence-actually-supports}}
 
-In the primary domain, four metrics (Temporal Entropy, Attention, Exp3 R²
+In the primary domain, four metrics (Temporal Entropy, Attention, Exp3 R$^2$
 at later layers, Exp2 steering) show A and B patterning together with C as
 the outlier --- but three of these four (Temporal Entropy, Exp3, Exp2) are
 computed from the same corpus-internal stage-index activations against the
@@ -508,23 +512,23 @@ hypothesis, and (Section 4.1) it is not a clean pass.
 \begin{minipage}[t]{0.30\columnwidth}\raggedright
 Predicts\strut
 \end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
-A ≠ B (opposite arrows must differ)\strut
+A $\neq$ B (opposite arrows must differ)\strut
 \end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
-A ≈ B (both orders are ``coherent'')\strut
+A $\approx$ B (both orders are ``coherent'')\strut
 \end{minipage}\tabularnewline
 \begin{minipage}[t]{0.30\columnwidth}\raggedright
 Predicts\strut
 \end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
-B ≈ C is false (reversed ≠ scrambled)\strut
+B $\approx$ C is false (reversed $\neq$ scrambled)\strut
 \end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
 A, B \textgreater{} C in coherence-sensitive metrics\strut
 \end{minipage}\tabularnewline
 \begin{minipage}[t]{0.30\columnwidth}\raggedright
 Falsified by\strut
 \end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
-A ≈ B\strut
+A $\approx$ B\strut
 \end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
-A ≈ C or B ≈ C\strut
+A $\approx$ C or B $\approx$ C\strut
 \end{minipage}\tabularnewline
 \bottomrule
 \end{longtable}
@@ -532,13 +536,13 @@ A ≈ C or B ≈ C\strut
 \hypertarget{an-unresolved-confound-final-training-loss-differs-by-condition}{%
 \subsection{5.4 An unresolved confound: final training loss differs by condition}\label{an-unresolved-confound-final-training-loss-differs-by-condition}}
 
-Training loss, mean ± population σ over the final 12 logged steps of each
+Training loss, mean $\pm$ population $\sigma$ over the final 12 logged steps of each
 run (not a single final value, which is noisy at the per-minibatch level ---
-see below): primary domain A=2.566±0.026, B=2.589±0.061, C=2.750±0.037;
-Arrival domain A=2.512±0.039, B=2.563±0.045, C=2.727±0.058. In both
+see below): primary domain A=2.566$\pm$0.026, B=2.589$\pm$0.061, C=2.750$\pm$0.037;
+Arrival domain A=2.512$\pm$0.039, B=2.563$\pm$0.045, C=2.727$\pm$0.058. In both
 domains, \textbf{C's tail-mean loss exceeds A's and B's by 0.16--0.24, several
-times larger than any condition's own step-to-step σ} --- this gap is
-robust. The A-vs-B ordering is not: B's step-to-step σ (0.061 primary,
+times larger than any condition's own step-to-step $\sigma$} --- this gap is
+robust. The A-vs-B ordering is not: B's step-to-step $\sigma$ (0.061 primary,
 0.045 Arrival) is comparable to or larger than the entire A-vs-B gap
 (0.023 primary, 0.051 Arrival), and using the single last-logged-step value
 instead of the tail mean flips the sign of the A-vs-B comparison entirely
@@ -584,7 +588,7 @@ independence.
 \item
   Single architecture (GPT-2-style decoder-only), single scale (25.5M
   non-embedding params), single seed per condition, no independent-model
-  replication anywhere in the study (2 domains × 3 conditions × 1 seed = 6
+  replication anywhere in the study (2 domains $\times$ 3 conditions $\times$ 1 seed = 6
   model instances total). No scale-sweep was run (a 113.8M-param
   configuration exists in the codebase but was not executed). The closest
   prior work (arXiv:2505.08739) operates at 124M--774M parameters, 5--30x
@@ -721,9 +725,9 @@ ordering-manipulated synthetic skeleton) achieved an 18.2x entropy margin
 and was used for all results reported in this paper.
 
 \hypertarget{appendix-b.-revision-log-v1-v2-content-v2-v3-formatting}{%
-\section{Appendix B. Revision Log (v1 → v2 content; v2 → v3 formatting)}\label{appendix-b.-revision-log-v1-v2-content-v2-v3-formatting}}
+\section{Appendix B. Revision Log (v1 $\rightarrow$ v2 content; v2 $\rightarrow$ v3 formatting)}\label{appendix-b.-revision-log-v1-v2-content-v2-v3-formatting}}
 
-\textbf{v1 → v2} (content correction, following a structured three-agent peer
+\textbf{v1 $\rightarrow$ v2} (content correction, following a structured three-agent peer
 review --- independent analysis, external fact-verification, adversarial
 critique):
 
@@ -759,26 +763,26 @@ critique):
   per-layer breakdown (Section 4.1).
 \end{itemize}
 
-\textbf{v2 → v3} (structural reformat only, no content change): reorganized from
+\textbf{v2 $\rightarrow$ v3} (structural reformat only, no content change): reorganized from
 an informal draft structure (numbered sections mixing results, meta-
 commentary, and a standalone revision-log section in the main body) into
 standard conference-paper structure --- Abstract, Introduction, Related Work,
 Method, Results, Discussion, Limitations \& Future Work, Conclusion,
-References, Appendices. The v1→v2 revision log and corpus-iteration history
+References, Appendices. The v1$\rightarrow$v2 revision log and corpus-iteration history
 moved to appendices; formerly separate ``Reproducibility Notes'' and
 ``Concrete Next Steps'' sections merged into Limitations \& Future Work per
 standard practice.
 
-\textbf{v3 → v4} (content correction, second structured three-agent peer
+\textbf{v3 $\rightarrow$ v4} (content correction, second structured three-agent peer
 review, this time cross-checking the paper's Method section against the
 actual experiment source code and raw training logs, not only the result
-JSONs the v1→v2 review used):
+JSONs the v1$\rightarrow$v2 review used):
 
 \begin{itemize}
 \tightlist
 \item
   \textbf{Two Method-section misdescriptions (CRITICAL)}: Section 3.2's Exp2
-  description said ``Time Vector = mean(future-probe activations) −
+  description said ``Time Vector = mean(future-probe activations) -
   mean(past-probe activations)''; the actual code (\texttt{exp2\_activation\_steering.py})
   computes it from stage-3-minus-stage-0 activations, the same retargeted
   probe set Exp3/Temporal Entropy use --- the future/past design was
@@ -791,11 +795,11 @@ JSONs the v1→v2 review used):
   downgrades Exp1 from evidentiary to descriptive-only status throughout
   (Section 4.4, 5.1).
 \item
-  \textbf{A false quantitative claim}: Section 4.3 said R²\textgreater0.99 ``by layer 2 for
+  \textbf{A false quantitative claim}: Section 4.3 said R$^2$\textgreater0.99 ``by layer 2 for
   all three conditions''; primary-domain condition C actually crosses 0.99
   only at layer 4. Fixed with the exact per-layer values.
 \item
-  \textbf{Abstract/body drift}: after the v1→v2 body corrections, the Abstract's
+  \textbf{Abstract/body drift}: after the v1$\rightarrow$v2 body corrections, the Abstract's
   ``across all four metrics'' claim was never re-checked against the
   corrected body, which documents exceptions in two of the four. Fixed.
 \item
@@ -814,10 +818,10 @@ JSONs the v1→v2 review used):
   disclose the inversion explicitly.
 \item
   \textbf{A noise-sensitive confound estimate}: Section 5.4's training-loss
-  figures were single last-logged-step values; recomputed as mean ± σ over
+  figures were single last-logged-step values; recomputed as mean $\pm$ $\sigma$ over
   the final 12 logged steps per run. The C-vs-\{A,B\} gap survives this
-  (several times larger than any condition's step-to-step σ); the A-vs-B
-  ordering does not (smaller than B's own step-to-step σ, and its sign
+  (several times larger than any condition's step-to-step $\sigma$); the A-vs-B
+  ordering does not (smaller than B's own step-to-step $\sigma$, and its sign
   flips between the last-step and tail-mean estimators) --- the paper no
   longer draws any A-vs-B conclusion from this data.
 \item
@@ -834,7 +838,7 @@ JSONs the v1→v2 review used):
   fabricated.
 \end{itemize}
 
-As with the v1→v2 log, this is published rather than silently corrected ---
+As with the v1$\rightarrow$v2 log, this is published rather than silently corrected ---
 both CRITICAL items (Exp1, Exp2 Method misdescriptions) were found by
 reading the actual experiment source code against the paper's prose
 description, which the first review pass had not done (it verified numbers

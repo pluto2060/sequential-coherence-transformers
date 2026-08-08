@@ -27,6 +27,10 @@ doc = f"""\\documentclass[10pt]{{article}} % For LaTeX2e
 \\usepackage{{booktabs}}
 \\usepackage{{longtable}}
 
+% Pandoc's compact-list macro, undefined by default outside pandoc's own template
+\\providecommand{{\\tightlist}}{{%
+  \\setlength{{\\itemsep}}{{0pt}}\\setlength{{\\parskip}}{{0pt}}}}
+
 \\title{{{TITLE}}}
 
 % Authors intentionally omitted for double-blind review, per TMLR policy
