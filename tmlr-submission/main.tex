@@ -39,8 +39,8 @@ trained to 500M tokens each on a hybrid corpus (synthetic causal skeleton +
 real WikiText-103 text). In the primary domain, A and B are more similar to
 each other than either is to C on four metrics at the majority of layers
 tested, with documented exceptions at the earliest layers on the attention
-metric and at layers 1--4 on stage-index regression, where B rather than C
-is the outlier (Sections 4.2, 4.3). We attempted
+metric and at nearly all layers on stage-index regression, where B rather
+than C is the outlier (Sections 4.2, 4.3). We attempted
 to replicate this pattern in a second, largely-but-not-fully independent
 domain (disjoint stage-content vocabulary, shared function words and shared
 real-text wrapping); the replication is \textbf{partial}: Temporal Entropy's
@@ -383,19 +383,20 @@ Both domains show near-ceiling R$^2$ from layer 1 onward for conditions A and
 B (\textgreater0.99 by layer 1--2). Condition C is slower to reach ceiling in the
 primary domain --- R$^2$\_C is 0.9713 (layer 1), 0.9794 (layer 2), 0.9835 (layer
 3), first crossing 0.99 at layer 4 (0.9915) --- though still far above chance
-and converging toward the same ceiling as A/B by layer 5+. At layers 1--4 in
-the primary domain,
+and converging toward the same ceiling as A/B by layer 5+. At layers 0--7 in
+the primary domain (all layers except the last),
 \(R^2_B > R^2_A\) (e.g.~layer 1: A=0.9966, B=0.9980) --- the same direction of
-anomaly Exp1 shows (Section 4.4): B, not C, is the outlier at these layers
-on this metric. The ceiling effect limits this experiment's discriminative
-power at this scale.
+anomaly Exp1 shows (Section 4.4): B, not C, is the outlier on this metric
+across nearly the entire depth of the model, not only at early layers as an
+earlier draft of this section stated. The ceiling effect limits this
+experiment's discriminative power at this scale.
 
 \hypertarget{separation-ratio-exp1}{%
 \subsection{Separation Ratio (Exp1)}\label{separation-ratio-exp1}}
 
 Primary domain shows a B-outlier pattern, though the range is wider than a
 single figure suggests: ratio\_B is 9.3--38.9\% higher than ratio\_A and
-3.9--28.4\% higher than ratio\_C, from layer 2 onward (these are two distinct
+2.7--28.4\% higher than ratio\_C, from layer 2 onward (these are two distinct
 comparisons the paper previously reported as one range). This is a
 \textbf{growth-ratio} statistic (layer 8 / layer 0); the independent-domain
 replication's aggregate growth ratio looks flat by the same measure
@@ -419,7 +420,7 @@ Layer & B vs A & B vs C\tabularnewline
 \end{longtable}
 
 B is \emph{lower} than A at 4 of 7 layers (an outright inversion of the
-primary-domain pattern, not merely its absence), and lower than C at 3 of
+primary-domain pattern, not merely its absence), and lower than C at 4 of
 7. The Arrival replication of Exp1's B-outlier pattern is thus a stronger
 non-replication than ``flat'' --- it is inconsistent in direction, not just
 diminished in magnitude. Given the probe-contamination issue noted in
@@ -453,15 +454,20 @@ effects (single prompt, 4 alpha values) remain preliminary/qualitative.
 \subsection{What the evidence actually supports}\label{what-the-evidence-actually-supports}}
 
 In the primary domain, four metrics (Temporal Entropy, Attention, Exp3 R$^2$
-at later layers, Exp2 steering) show A and B patterning together with C as
-the outlier --- but three of these four (Temporal Entropy, Exp3, Exp2) are
+at the final layer only, Exp2 steering) show A and B patterning together
+with C as the outlier --- Exp3 in particular shows this at just one of nine
+layers, with B rather than C as the outlier at the other eight (Section
+4.3). Three of these four metrics (Temporal Entropy, Exp3, Exp2) are
 computed from the same corpus-internal stage-index activations against the
 same target (Section 3.2), so this is better described as two largely
 independent measurement families (stage-index geometry, viewed three ways;
 and attention, a genuinely separate inference-time computation) rather than
-four independent confirmations. Both families agree with each other, which
-is still informative, but the paper's earlier framing overstated how many
-independent lines of evidence converge. This is consistent with, but
+four independent confirmations. Within the stage-index family itself, Exp3
+mostly disagrees with Temporal Entropy and Exp2 (B-outlier at 8 of 9
+layers, versus C-outlier for the other two) --- so even ``two families'' is
+generous; the attention family and one of three stage-index views
+(Temporal Entropy) are the load-bearing evidence, with Exp3 contributing a
+genuine anomaly rather than confirmation. This is consistent with, but
 (Section 5.4) not uniquely establishing, a model representing whether its
 input has coherent sequential structure, independent of direction. In the
 independent-domain replication, the stage-index family's central metric
@@ -553,9 +559,11 @@ next-token prediction task is intrinsically harder --- permuted clause order
 breaks local n-gram statistics that forward and reversed order both
 preserve, in opposite directions --- independent of whether the model
 represents ``sequential coherence'' as a semantic construct. Under this
-alternative, all four converging metrics may be downstream of one shared
-quantity (overall fit quality) rather than four independent confirmations
-of an order-coherence representation. We did not run the control that would
+alternative, the metrics that do converge (Temporal Entropy, Attention, and
+Exp2's steering norm/stability --- Exp3 mostly does not, Section 5.1) may be
+downstream of one shared quantity (overall fit quality) rather than
+independent confirmations of an order-coherence representation. We did not
+run the control that would
 discriminate these explanations (e.g.~normalizing metrics by held-out
 perplexity, or constructing a permutation condition matched for local
 n-gram predictability) and flag this as the single most important open
@@ -847,6 +855,48 @@ a similar review: verifying a paper's \emph{numbers} against its own output
 files is necessary but not sufficient --- verifying its \emph{method description}
 against its own \emph{source code} catches a different, and in this case more
 serious, class of error.
+
+\textbf{v4 $\rightarrow$ v5} (final exhaustive verification pass, applying the meta-lesson
+above one level further: not just checking numbers against source files,
+but re-deriving every reported range/count/percentage directly from source
+data a second time, independently of the v3$\rightarrow$v4 pass's own derivations,
+rather than trusting that pass's arithmetic once it had been through review):
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Exp1's Arrival-domain per-layer table description was off by one
+  layer-count}: Section 4.4 said B was lower than C at ``3 of 7'' layers;
+  direct recount from \texttt{exp1\_results\_arrival.json} gives 4 of 7. Fixed.
+\item
+  \textbf{Exp1's primary-domain effect-size range had a wrong lower bound}:
+  Section 4.4 said ratio\_B was ``3.9--28.4\%'' higher than ratio\_C from layer 2
+  onward; the true minimum in that range is 2.7\% (layer 4), not 3.9\%
+  (which was the layer-2 value). Fixed in both occurrences (Section 4.4 and
+  this appendix's own v3$\rightarrow$v4 entry above).
+\item
+  \textbf{Exp3's ``layers 1--4'' scoping substantially understated the finding}:
+  Section 4.3 said R$^2$\_B \textgreater{} R$^2$\_A ``at layers 1--4''; direct recomputation shows
+  this holds at layers 0--7 (every layer except the last). This is not a
+  cosmetic fix --- it meaningfully changes Section 5.1's evidentiary
+  accounting: Exp3 was previously described as one of ``four converging
+  metrics,'' but it actually agrees with the paper's central A/B-vs-C
+  pattern at only 1 of 9 layers, disagreeing (B-outlier instead of
+  C-outlier) at the other 8. Section 5.1 and Section 5.4 rewritten
+  accordingly --- the paper's evidentiary base is now stated as two metrics
+  genuinely supporting the central claim (Temporal Entropy, Attention) plus
+  one partially supporting one (Exp2, sharing Exp3's activation basis but
+  not its anomaly), with Exp3 itself recharacterized as a documented
+  anomaly rather than a fourth confirmation.
+\end{itemize}
+
+These errors were all small arithmetic/scoping slips in prose describing
+correct underlying data, not new data-integrity problems --- but per the
+same disclosure standard as v1$\rightarrow$v2 and v3$\rightarrow$v4, they are reported rather than
+silently smoothed over, and the Exp3 correction in particular meaningfully
+lowers this paper's claimed evidentiary strength. No source data changed;
+only the prose describing it, in the direction of stating the actual
+underlying result rather than an approximation of it.
 
 \hypertarget{appendix-c.-reproducibility-notes}{%
 \section{Reproducibility Notes}\label{appendix-c.-reproducibility-notes}}
