@@ -6,3 +6,6 @@ data/
 activations*/
 logs/
 *.log
+*.aux
+*.out
+tmlr-submission/paper_raw.tex

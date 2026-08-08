@@ -19,8 +19,14 @@ Full pipeline (run from this directory):
      (double-blind requirement -- non-anonymous submissions are rejected
      without review).
   6. Non-ASCII math symbols (approx, minus, sigma, times, arrow, neq,
-     plusminus, superscripts) substituted with proper LaTeX commands --
-     plain pdfLaTeX with only inputenc cannot render them directly.
+     plusminus) substituted with proper LaTeX commands, and any run of
+     Unicode superscript digits/minus (e.g. "10⁻²⁹", "10⁻²², a new exponent
+     added in a later revision) generically converted to \\(^{...}\\) via
+     regex -- plain pdfLaTeX with only inputenc cannot render them directly,
+     and a hardcoded per-string substitution list silently misses any new
+     exponent string added later (caught only by this build's own non-ASCII
+     sanity check in v6; fixed at the class level, not by adding one more
+     hardcoded case).
   7. Pandoc's \\tightlist macro (used by compact markdown lists) is
      undefined outside pandoc's own template; a standard definition is
      added to the preamble.
@@ -74,14 +80,37 @@ def main():
     body = text[m.end() - len('\\hypertarget{introduction}'):]
 
     # Step 6 substitutions (applied to both abstract and body)
+    # General fix (v6): earlier versions only substituted specific hardcoded
+    # superscript runs ("⁻²⁹", "⁻⁹"), which silently missed any new exponent
+    # string added later (e.g. "10⁻²²", "10⁻⁴¹" from the v6 held-out-perplexity
+    # section) -- caught only by this build's own non-ASCII sanity check, not
+    # by design. Fixed at the class level: any run of Unicode superscript
+    # digits/minus is now substituted generically via regex, not enumerated
+    # case by case, so a future new exponent needs no build-script edit.
+    SUPERSCRIPT_MAP = {
+        "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5",
+        "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁻": "-",
+    }
+    SUPERSCRIPT_RUN_RE = re.compile("[" + "".join(SUPERSCRIPT_MAP.keys()) + "]+")
+
+    def _superscript_to_latex(match):
+        run = match.group(0)
+        ascii_run = "".join(SUPERSCRIPT_MAP[c] for c in run)
+        return f"$^{{{ascii_run}}}$"
+
     replacements = [
-        ("≈", r"$\approx$"), ("−", "-"), ("²", r"$^2$"), ("×", r"$\times$"),
+        ("≈", r"$\approx$"), ("−", "-"), ("×", r"$\times$"),
         ("σ", r"$\sigma$"), ("→", r"$\rightarrow$"), ("≠", r"$\neq$"),
-        ("±", r"$\pm$"), ("⁻²⁹", r"$^{-29}$"), ("⁻⁹", r"$^{-9}$"),
+        ("±", r"$\pm$"),
     ]
     for old, new in replacements:
         abstract = abstract.replace(old, new)
         body = body.replace(old, new)
+    # Superscript runs substituted last, via regex, after the single-char
+    # replacements above (order doesn't matter here since no overlap, but
+    # kept last for readability: "all literal symbols, then all exponents").
+    abstract = SUPERSCRIPT_RUN_RE.sub(_superscript_to_latex, abstract)
+    body = SUPERSCRIPT_RUN_RE.sub(_superscript_to_latex, body)
 
     TITLE = r"Sequential Coherence, Not Temporal Direction: A Controlled Replication and Extension of Order-Sensitivity Effects in From-Scratch Transformers"
 

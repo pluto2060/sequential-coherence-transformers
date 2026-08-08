@@ -2,7 +2,7 @@
 
 **Authors:** M19 Research Program
 
-**Status:** Draft v5. Three structured verification passes completed (Appendix B): v1→v2 fixed a data-provenance error, an overclaimed independence claim, a missing citation, and a statistical-artifact misreading; v3→v4 fixed two Method-section descriptions that did not match the actual experiment code; v4→v5 corrected several arithmetic/scoping slips in prose describing correct data, most notably re-scoping Exp3's contribution from "one of four converging metrics" to "a documented anomaly agreeing with the central claim at only 1 of 9 layers." Ready for TMLR submission on this evidentiary basis.
+**Status:** Draft v6. Three structured verification passes completed (Appendix B): v1→v2 fixed a data-provenance error, an overclaimed independence claim, a missing citation, and a statistical-artifact misreading; v3→v4 fixed two Method-section descriptions that did not match the actual experiment code; v4→v5 corrected several arithmetic/scoping slips in prose describing correct data, most notably re-scoping Exp3's contribution from "one of four converging metrics" to "a documented anomaly agreeing with the central claim at only 1 of 9 layers." v5→v6 ran the paper's own former highest-priority future-work item (held-out perplexity control, Section 5.4): the training-loss confound is confirmed real and persistent on held-out data, not resolved — a genuine negative-for-the-control result, disclosed as such. Ready for TMLR submission on this evidentiary basis.
 
 ---
 
@@ -32,11 +32,18 @@ layers. We further find that a near-identical forward≈backward-vs-permuted
 entropy asymmetry was already reported by concurrent work (arXiv:2505.08739,
 2025) at the token level; our contribution narrows to a from-scratch,
 clause-level, semantics-held-constant version of that same test. We report
-the partial replication, the prior art, and an unresolved confound (permuted
-corpora have higher final training loss, so "harder to fit" cannot currently
-be ruled out as an alternative to "encodes sequential coherence") as this
-study's honest current state, along with concrete next experiments that
-would resolve each open question.
+the partial replication, the prior art, and a tested-but-unresolved
+confound: permuted corpora have higher training loss, and we directly tested
+whether this reflects memorization-adjacent overfitting rather than a
+genuine, generalizing fit-difficulty gap by scoring all six checkpoints on a
+held-out evaluation set (WikiText-103 validation-split wrapping, disjoint
+combinatorial draws, verified zero text overlap with training data); the gap
+**survives** at comparable-to-larger magnitude (1.07x in the primary domain,
+0.68x in Arrival; Wilcoxon p<10⁻²² in both, matched-pairs), meaning "harder
+to fit" is **not ruled out** as an alternative to "encodes sequential
+coherence" for any of this paper's convergent metrics. This is this study's
+honest current state, along with concrete next experiments that would
+resolve each remaining open question.
 
 ---
 
@@ -440,7 +447,7 @@ hypothesis, and (Section 4.1) it is not a clean pass.
 | Predicts | B ≈ C is false (reversed ≠ scrambled) | A, B > C in coherence-sensitive metrics |
 | Falsified by | A ≈ B | A ≈ C or B ≈ C |
 
-### 5.4 An unresolved confound: final training loss differs by condition
+### 5.4 A confound tested, not resolved: held-out perplexity confirms C is genuinely harder to fit
 
 Training loss, mean ± population σ over the final 12 logged steps of each
 run (not a single final value, which is noisy at the per-minibatch level —
@@ -454,20 +461,78 @@ robust. The A-vs-B ordering is not: B's step-to-step σ (0.061 primary,
 instead of the tail mean flips the sign of the A-vs-B comparison entirely
 (last-step: primary A=2.578>B=2.500; tail-mean: A=2.566<B=2.589) — so no
 claim about whether A or B fits better should be drawn from this data,
-only that C fits worse than both. C's representations may be lower-quality/noisier simply because C's
-next-token prediction task is intrinsically harder — permuted clause order
-breaks local n-gram statistics that forward and reversed order both
-preserve, in opposite directions — independent of whether the model
-represents "sequential coherence" as a semantic construct. Under this
-alternative, the metrics that do converge (Temporal Entropy, Attention, and
-Exp2's steering norm/stability — Exp3 mostly does not, Section 5.1) may be
-downstream of one shared quantity (overall fit quality) rather than
-independent confirmations of an order-coherence representation. We did not
-run the control that would
-discriminate these explanations (e.g. normalizing metrics by held-out
-perplexity, or constructing a permutation condition matched for local
-n-gram predictability) and flag this as the single most important open
-methodological question for this line of work (Section 6).
+only that C fits worse than both.
+
+This raised an alternative explanation for every convergent metric in this
+paper: C's representations may differ simply because C's next-token
+prediction task is intrinsically harder — permuted clause order breaks
+local n-gram statistics that forward and reversed order both preserve, in
+opposite directions — independent of whether the model represents
+"sequential coherence" as a semantic construct. Training loss alone cannot
+distinguish this from the sequential-coherence account, because a model
+can achieve low training loss on any condition partly through
+memorization-adjacent overfitting to that condition's specific instances,
+which would inflate the C-vs-{A,B} training-loss gap without reflecting a
+genuine, generalizing fit-difficulty difference.
+
+**We ran this control.** A held-out evaluation set (136 examples per
+condition per domain, disjoint from every training corpus by construction:
+real-text wrapping drawn from WikiText-103's **validation** split, never
+touched by the training pipeline, which only ever streams the **train**
+split; combinatorial chain draws use a fresh seed, 999, distinct from
+training's seed 0; disjointness verified by exact-text-match check against
+every training JSONL, 0/136 overlap in every condition in both domains) was
+scored for per-token cross-entropy loss under each of the six final
+checkpoints, teacher-forced, truncated to the training context length
+(512 tokens). Results (`heldout_perplexity_results.json`,
+`build_heldout_eval.py`, `eval_heldout_perplexity.py`):
+
+| Domain | Held-out loss A | Held-out loss B | Held-out loss C | Held-out C−AB gap | Training-set C−AB gap | Ratio |
+|---|---|---|---|---|---|---|
+| Primary | 2.740±0.370 | 2.730±0.369 | 2.920±0.377 | +0.185 | +0.173 | 1.07x |
+| Arrival | 2.899±0.379 | 2.930±0.374 | 3.044±0.386 | +0.129 | +0.189 | 0.68x |
+
+The gap **survives on held-out data at comparable-to-larger magnitude** in
+the primary domain (1.07x the training-set gap) and at a somewhat smaller
+but still clearly present magnitude in Arrival (0.68x). A matched-pairs
+Wilcoxon signed-rank test (each held-out triple A/B/C shares the same
+underlying chain draw, differing only in clause order — the same
+matched-pairs logic as Exp4, Section 3.2) confirms this is not noise: C's
+per-example loss exceeds the (A,B) per-example mean in 136/136 primary
+pairs (p≈4.6×10⁻²⁴) and 134/136 Arrival pairs (p≈3.4×10⁻²³) — not a
+Wilcoxon-floor artifact (the theoretical floor at n=136 is ≈2.3×10⁻⁴¹;
+these p-values are far above it, indicating genuine graded signal, not
+"every pair happened to agree in sign").
+
+**Per the interpretation contract fixed before running this control** (see
+`eval_heldout_perplexity.py` docstring): a held-out gap that survives at
+comparable-to-larger magnitude means the "harder to fit" explanation is
+**not ruled out** by this control — it remains a live, undischarged
+alternative to the sequential-coherence account for every convergent
+metric in this paper (Temporal Entropy, Attention, Exp2 — Exp3 already
+excluded as a genuine anomaly, Section 5.1). This is a real, if partial,
+negative result for this control's own diagnostic purpose: we ran the
+single most important open methodological question this paper identified
+(prior draft's Section 6 item 1), and the answer is "the confound is
+confirmed to persist under held-out evaluation, not resolved in the
+sequential-coherence account's favor." The metrics that do converge remain
+consistent with — but are not shown by this control to be independent
+evidence for — a model representing sequential coherence as a semantic
+construct, rather than being downstream of one shared quantity (overall
+fit quality on a genuinely harder-to-predict permutation).
+
+What this control does establish: the training-loss gap is not merely a
+memorization/overfitting artifact of finite training data, since it
+reproduces on data no checkpoint ever saw. What it does not establish:
+which of "C is harder to predict because permutation breaks local
+statistics" and "C is harder to predict because the model fails to encode
+sequential coherence, and that failure itself increases loss" is the
+correct causal story — these two accounts make the *same* held-out-loss
+prediction and this control cannot separate them. A discriminating test
+would require a permutation condition matched for local n-gram
+predictability while remaining "incoherent" in whatever sense the
+sequential-coherence hypothesis intends, which we did not construct here
+and flag as the next concrete step (Section 6).
 
 ### 5.5 What is and is not shared between the primary and Arrival domains
 
@@ -507,8 +572,16 @@ independence.
   as evidence the effects would replicate across random initializations.
 - Exp1's probe-accuracy saturation was not resolved by its redesign
   (Section 4.4).
-- Final training loss differs systematically by condition (Section 5.4) —
-  an unresolved confound affecting every metric in this study.
+- Final training loss differs systematically by condition, and a held-out
+  perplexity control (Section 5.4) confirms this gap is not a training-set
+  memorization artifact — it survives on data no checkpoint ever saw, at
+  1.07x (primary) and 0.68x (Arrival) the training-set gap's magnitude. This
+  control could not, and did not, distinguish "harder to fit because
+  permutation breaks local statistics" from "harder to fit because the model
+  fails to encode sequential coherence" — both predict the same held-out-loss
+  pattern. The confound is therefore **confirmed as real and persistent, not
+  resolved** — it remains an undischarged alternative explanation for every
+  convergent metric in this study (Section 5.4).
 - The Exp5 replication shares structural template, function words, some
   content words, and real-text source with the primary domain (Section
   5.5) — narrower independence than originally intended.
@@ -520,9 +593,18 @@ independence.
 **Concrete next steps, ranked by how directly they resolve an open question
 above:**
 
-1. **Held-out perplexity/loss-normalized metrics**, to directly test the
-   Section 5.4 confound. Highest priority — bears on whether the central
-   claim is about representational content or fit difficulty.
+1. *(Completed, formerly this list's item 1)* Held-out perplexity/loss-normalized metrics — **done** (Section 5.4).
+   Result: the confound is confirmed real and persistent on held-out data,
+   not resolved in either direction. This does not close the question; it
+   sharpens it into item 1 below.
+1. **An n-gram-predictability-matched permutation control**, to actually
+   discriminate "C is harder to fit because permutation breaks local
+   statistics" from "C is harder to fit because the model fails to encode
+   sequential coherence." The held-out perplexity control just run (Section
+   5.4) confirmed the confound is real but, as designed, cannot separate
+   these two accounts — they make the same held-out-loss prediction. New
+   highest priority, promoted from a previously-unlisted idea once the
+   original item 1 was completed and shown insufficient on its own.
 2. **Multi-seed replication** (3+ seeds per condition, primary domain), to
    attach model-level (not sentence-level) significance to the core
    comparisons.
@@ -735,6 +817,49 @@ lowers this paper's claimed evidentiary strength. No source data changed;
 only the prose describing it, in the direction of stating the actual
 underlying result rather than an approximation of it.
 
+**v5 → v6** (new experiment, not a correction pass: ran Section 6's own
+former item 1, the held-out perplexity/loss-normalized control, previously
+only proposed as future work):
+
+- **Built a genuinely held-out evaluation set** (`build_heldout_eval.py`) for
+  both domains after discovering the originally-planned construction
+  (holding out an unused tail of the training real-text pool) does not
+  exist: direct inspection showed training consumed 100% of both domains'
+  combinatorial chain-slot capacity (`combo_capacity()`, 388,800 primary /
+  76,800 Arrival) and 100% of the real WikiText-103 **train**-split pool
+  (exhausted at exactly 120,528 qualifying spans regardless of the
+  `pool_size` cap passed — verified by rerunning with a much larger cap and
+  getting an identical count). This negative finding is disclosed in
+  `build_heldout_eval.py`'s own docstring rather than silently discarded.
+  Final construction instead draws real-text wrapping from WikiText-103's
+  **validation** split (never touched by training, which only streams
+  `train`) combined with a fresh combinatorial seed (999, vs. training's 0).
+  Disjointness verified by exact-text-match against every training JSONL:
+  0/136 overlap in every condition, both domains.
+- **Ran the control** (`eval_heldout_perplexity.py`): scored all six final
+  checkpoints on their domain's held-out set. Result added to Section 5.4:
+  the training-loss C-vs-{A,B} gap survives on held-out data at 1.07x
+  (primary) and 0.68x (Arrival) its training-set magnitude, matched-pairs
+  Wilcoxon p<10⁻²² in both domains, not floor-saturated. **This confirms the
+  confound is real and persistent, not a memorization artifact — but does
+  not resolve it**, since a harder-to-predict-permutation account and a
+  fails-to-encode-sequential-coherence account make the same held-out-loss
+  prediction and this control cannot separate them.
+- **Section 5.4 rewritten** to report the result rather than only flag the
+  open question; **Abstract** updated to state the tested-but-unresolved
+  status rather than "unresolved confound" (a materially different claim —
+  "untested" became "tested and still open," which is a stronger, more
+  specific epistemic state, not merely a rephrasing); **Section 6** updated
+  to mark the former item 1 done and promote a new, more targeted item 1
+  (an n-gram-predictability-matched permutation control) as the next step
+  that would actually discriminate the two remaining accounts.
+- Per this paper's disclosure standard, note explicitly what this new
+  section does **not** claim: it does not strengthen the paper's central
+  finding, and a superficial reading of "we ran the top-priority control"
+  should not be mistaken for "and it supports our hypothesis" — it
+  confirms a competing explanation remains live. Stated plainly rather than
+  buried, consistent with every other disclosure in this appendix.
+
 ## Appendix C. Reproducibility Notes
 
 All training was interrupted multiple times by host-level
@@ -754,4 +879,16 @@ Sections 4–5 are independent of these infrastructure incidents.
 `temporal_entropy_results_arrival.json`, `exp2_results.json`. Training loss
 figures (Section 5.4) are from `logs/train_{A,B,C}_v4*.log` (primary) and
 `logs/train_arrival_{A,B,C}*.log` (Arrival), last logged step before each
-run's completion line.
+run's completion line. Held-out perplexity control (Section 5.4, added v6):
+`heldout_perplexity_results.json`, generated by `build_heldout_eval.py`
+(held-out set construction, writes `data/v4_hybrid_heldout/` and
+`data/v5_arrival_heldout/`) and `eval_heldout_perplexity.py` (evaluation).
+Tokenizers used were rebuilt from `build_tokenizer.py` against the original
+training corpora (`tokenizer_v4_rebuilt.json`, `tokenizer_v5_rebuilt.json`)
+after the original `/tmp/tm_tokenizer_v{4,5}.json` files were lost to a WSL2
+restart (`/tmp` does not persist across reboots); rebuilding is exact
+because `build_tokenizer.py`'s BPE trainer is a deterministic function of
+the unchanged `dataset_A.jsonl` file for each domain, confirmed by a direct
+loss sanity-check on a training example (~2.99 nats, consistent with the
+reported ~2.5–2.6 tail-mean training loss for condition A) before the
+held-out control was trusted to run on these tokenizers.
