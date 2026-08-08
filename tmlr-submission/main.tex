@@ -11,7 +11,7 @@
 \usepackage{booktabs}
 \usepackage{longtable}
 
-% Pandoc's compact-list macro, undefined by default outside pandoc's own template
+% Step 7: pandoc's compact-list macro, undefined outside pandoc's own template
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 
@@ -61,7 +61,7 @@ would resolve each open question.
 \end{abstract}
 
 \hypertarget{introduction}{%
-\section{1. Introduction}\label{introduction}}
+\section{Introduction}\label{introduction}}
 
 The originating research question was posed as: is an LLM's apparent
 ``time axis'' a fact about the world it was trained to model, or an inductive
@@ -95,7 +95,7 @@ on order-sensitivity in transformer representations, not as a settled
 finding.
 
 \hypertarget{contributions}{%
-\subsection{1.1 Contributions}\label{contributions}}
+\subsection{Contributions}\label{contributions}}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -123,7 +123,7 @@ finding.
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{related-work}{%
-\section{2. Related Work}\label{related-work}}
+\section{Related Work}\label{related-work}}
 
 \textbf{Chronological Manifold / era-steering.} TTE (An et al., 2026) is the
 direct antecedent of this study's framing (Section 1). Its method (era-anchor
@@ -160,10 +160,10 @@ stage-identity target, not the entropy-probing technique itself.
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{method}{%
-\section{3. Method}\label{method}}
+\section{Method}\label{method}}
 
 \hypertarget{controlled-causal-design}{%
-\subsection{3.1 Controlled causal design}\label{controlled-causal-design}}
+\subsection{Controlled causal design}\label{controlled-causal-design}}
 
 Three GPT-2-architecture models (n\_embd=512, n\_layer=8, n\_head=8, 25.5M
 non-embedding params; Chinchilla ratio $\approx$19.8, within the normal 15--25:1
@@ -208,7 +208,7 @@ is and is not shared between the primary and Arrival (independent-domain
 replication) corpora.
 
 \hypertarget{metrics-and-analyses}{%
-\subsection{3.2 Metrics and analyses}\label{metrics-and-analyses}}
+\subsection{Metrics and analyses}\label{metrics-and-analyses}}
 
 \begin{itemize}
 \tightlist
@@ -279,7 +279,7 @@ replication) corpora.
 \end{itemize}
 
 \hypertarget{independent-domain-replication-exp5}{%
-\subsection{3.3 Independent-domain replication (Exp5)}\label{independent-domain-replication-exp5}}
+\subsection{Independent-domain replication (Exp5)}\label{independent-domain-replication-exp5}}
 
 The entire A/B/C pipeline (corpus generation, tokenizer, training, activation
 extraction, all analyses above except Exp2) was re-run on a second domain ---
@@ -299,10 +299,10 @@ corpora are wrapped in draws from the \emph{same} WikiText-103 pool (Section
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{results}{%
-\section{4. Results}\label{results}}
+\section{Results}\label{results}}
 
 \hypertarget{temporal-entropy}{%
-\subsection{4.1 Temporal Entropy}\label{temporal-entropy}}
+\subsection{Temporal Entropy}\label{temporal-entropy}}
 
 \textbf{Primary domain}, \(H_{\text{time}}\) (nats), by layer:
 
@@ -359,7 +359,7 @@ stronger directional-time prediction but does not discriminate between
 toward C'' --- a pattern the data is equally consistent with at 5 of 9 layers.
 
 \hypertarget{attention-order-sensitivity-exp4}{%
-\subsection{4.2 Attention Order-Sensitivity (Exp4)}\label{attention-order-sensitivity-exp4}}
+\subsection{Attention Order-Sensitivity (Exp4)}\label{attention-order-sensitivity-exp4}}
 
 Primary domain: 8/8 layers show a consistent-signed difference across all
 30 matched pairs (Wilcoxon, A vs C; 6 of 8 layers at the n=30 floor p-value
@@ -368,7 +368,7 @@ pairs tested,'' not a graded significance gradient). Independent-domain
 replication: mostly the same pattern, with one exception --- at layer 6, A's
 mean effect (0.01491) is \emph{below} C's (0.01522), the only layer in either
 domain where the direction inverts; the two-sided Wilcoxon test still
-reports this layer as ``significant'' (p$\approx$3.7$\times 10$$^{-9}$) because it detects
+reports this layer as ``significant'' (p$\approx$3.7$\times$10$^{-9}$) because it detects
 consistent sign, not which sign, so this inversion does not show up as a
 non-significant result in Section 4.2's raw significance table and must be
 read from the effect-size direction directly. Effect sizes (mean
@@ -377,7 +377,7 @@ domain A ranges 0.0082--0.0133, C ranges 0.0075--0.0108 --- a real but modest
 absolute difference (roughly 10--35\% relative).
 
 \hypertarget{stage-index-regression-exp3}{%
-\subsection{4.3 Stage-Index Regression (Exp3)}\label{stage-index-regression-exp3}}
+\subsection{Stage-Index Regression (Exp3)}\label{stage-index-regression-exp3}}
 
 Both domains show near-ceiling R$^2$ from layer 1 onward for conditions A and
 B (\textgreater0.99 by layer 1--2). Condition C is slower to reach ceiling in the
@@ -391,7 +391,7 @@ on this metric. The ceiling effect limits this experiment's discriminative
 power at this scale.
 
 \hypertarget{separation-ratio-exp1}{%
-\subsection{4.4 Separation Ratio (Exp1)}\label{separation-ratio-exp1}}
+\subsection{Separation Ratio (Exp1)}\label{separation-ratio-exp1}}
 
 Primary domain shows a B-outlier pattern, though the range is wider than a
 single figure suggests: ratio\_B is 9.3--38.9\% higher than ratio\_A and
@@ -432,7 +432,7 @@ uses a clean stage-index target unaffected by the Exp1 contamination and
 remains worth further investigation on its own terms.
 
 \hypertarget{activation-steering-exp2-primary-domain-only}{%
-\subsection{4.5 Activation Steering (Exp2, primary domain only)}\label{activation-steering-exp2-primary-domain-only}}
+\subsection{Activation Steering (Exp2, primary domain only)}\label{activation-steering-exp2-primary-domain-only}}
 
 Time Vector norm and bootstrap stability both show A/B \textgreater{} C at every layer
 (norm: 2.2--4x larger for A/B vs C at layers 1--7, narrowing to 1.5--1.8x at
@@ -447,10 +447,10 @@ effects (single prompt, 4 alpha values) remain preliminary/qualitative.
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{discussion}{%
-\section{5. Discussion}\label{discussion}}
+\section{Discussion}\label{discussion}}
 
 \hypertarget{what-the-evidence-actually-supports}{%
-\subsection{5.1 What the evidence actually supports}\label{what-the-evidence-actually-supports}}
+\subsection{What the evidence actually supports}\label{what-the-evidence-actually-supports}}
 
 In the primary domain, four metrics (Temporal Entropy, Attention, Exp3 R$^2$
 at later layers, Exp2 steering) show A and B patterning together with C as
@@ -472,7 +472,7 @@ consider the primary-domain finding real and worth reporting, and the
 cross-domain generalization claim not currently established.
 
 \hypertarget{what-the-evidence-does-not-support}{%
-\subsection{5.2 What the evidence does not support}\label{what-the-evidence-does-not-support}}
+\subsection{What the evidence does not support}\label{what-the-evidence-does-not-support}}
 
 It does not support a literal ``Chronological Manifold'' in the TTE sense --- an
 axis whose direction corresponds to the arrow of time; nothing here tests
@@ -487,7 +487,7 @@ primary domain, on several metrics, with a partial and not-fully-understood
 replication in a second domain.
 
 \hypertarget{the-hypothesis-reframe-and-its-evidentiary-status}{%
-\subsection{5.3 The hypothesis reframe and its evidentiary status}\label{the-hypothesis-reframe-and-its-evidentiary-status}}
+\subsection{The hypothesis reframe and its evidentiary status}\label{the-hypothesis-reframe-and-its-evidentiary-status}}
 
 Over the course of running Experiments 1--4, we found early evidence that A
 and B were consistently more similar to each other than either was to C in
@@ -534,7 +534,7 @@ A $\approx$ C or B $\approx$ C\strut
 \end{longtable}
 
 \hypertarget{an-unresolved-confound-final-training-loss-differs-by-condition}{%
-\subsection{5.4 An unresolved confound: final training loss differs by condition}\label{an-unresolved-confound-final-training-loss-differs-by-condition}}
+\subsection{An unresolved confound: final training loss differs by condition}\label{an-unresolved-confound-final-training-loss-differs-by-condition}}
 
 Training loss, mean $\pm$ population $\sigma$ over the final 12 logged steps of each
 run (not a single final value, which is noisy at the per-minibatch level ---
@@ -562,7 +562,7 @@ n-gram predictability) and flag this as the single most important open
 methodological question for this line of work (Section 6).
 
 \hypertarget{what-is-and-is-not-shared-between-the-primary-and-arrival-domains}{%
-\subsection{5.5 What is and is not shared between the primary and Arrival domains}\label{what-is-and-is-not-shared-between-the-primary-and-arrival-domains}}
+\subsection{What is and is not shared between the primary and Arrival domains}\label{what-is-and-is-not-shared-between-the-primary-and-arrival-domains}}
 
 We initially described the Arrival domain as sharing ``zero tokens'' with the
 primary domain. Corrected: the two domains' skeleton vocabularies share 21
@@ -581,7 +581,7 @@ independence.
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{limitations-and-future-work}{%
-\section{6. Limitations and Future Work}\label{limitations-and-future-work}}
+\section{Limitations and Future Work}\label{limitations-and-future-work}}
 
 \begin{itemize}
 \tightlist
@@ -664,7 +664,7 @@ above:}
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{conclusion}{%
-\section{7. Conclusion}\label{conclusion}}
+\section{Conclusion}\label{conclusion}}
 
 The controlled, from-scratch A/B/C ablation in the primary domain is a
 real, carefully-executed test showing that ordered and permuted training
@@ -714,7 +714,7 @@ confound and a concrete resolution plan (Section 6).
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{appendix-a.-corpus-construction-iteration-history}{%
-\section{Appendix A. Corpus Construction Iteration History}\label{appendix-a.-corpus-construction-iteration-history}}
+\appendix\section{Corpus Construction Iteration History}\label{appendix-a.-corpus-construction-iteration-history}}
 
 The hybrid corpus design (Section 3.1) was the product of three prior
 iterations (v1--v3) that collapsed into trivial memorization at insufficient
@@ -725,7 +725,7 @@ ordering-manipulated synthetic skeleton) achieved an 18.2x entropy margin
 and was used for all results reported in this paper.
 
 \hypertarget{appendix-b.-revision-log-v1-v2-content-v2-v3-formatting}{%
-\section{Appendix B. Revision Log (v1 $\rightarrow$ v2 content; v2 $\rightarrow$ v3 formatting)}\label{appendix-b.-revision-log-v1-v2-content-v2-v3-formatting}}
+\section{Revision Log (v1 to v2 content; v2 to v3 formatting)}\label{appendix-b.-revision-log-v1-v2-content-v2-v3-formatting}}
 
 \textbf{v1 $\rightarrow$ v2} (content correction, following a structured three-agent peer
 review --- independent analysis, external fact-verification, adversarial
@@ -849,7 +849,7 @@ against its own \emph{source code} catches a different, and in this case more
 serious, class of error.
 
 \hypertarget{appendix-c.-reproducibility-notes}{%
-\section{Appendix C. Reproducibility Notes}\label{appendix-c.-reproducibility-notes}}
+\section{Reproducibility Notes}\label{appendix-c.-reproducibility-notes}}
 
 All training was interrupted multiple times by host-level
 \texttt{DPC\_WATCHDOG\_VIOLATION} kernel events (traced to a stale GPU driver,

@@ -1,20 +1,91 @@
-"""Assemble the final TMLR-format main.tex from:
-- the official tmlr.sty shell (title/author-block conventions)
-- the pandoc-converted, heading-shifted paper body (body_content.tex)
-- the pandoc-converted abstract (abstract_content.tex)
+"""End-to-end build script: paper.md -> main.tex (TMLR-format, anonymized,
+double-numbering fixed).
 
-Produces an ANONYMOUS submission (no \\usepackage[accepted] or [preprint],
-per TMLR's double-blind requirement -- non-anonymous submissions are
-rejected without review).
+Full pipeline (run from this directory):
+  1. pandoc converts ../docs/paper.md to LaTeX, shifting heading levels by
+     -1 so markdown's `#`/`##`/`###` become LaTeX's (nothing)/section/subsection.
+  2. Section/subsection titles that already contain a manual number
+     (e.g. "## 3. Method" in the source markdown) have that numeric prefix
+     stripped, since LaTeX's own \\section/\\subsection auto-numbers on top
+     of it -- without this step the compiled PDF shows doubled numbers
+     ("3 3. Method"), a bug caught and fixed after an initial submission
+     draft rendered incorrectly.
+  3. The Appendix A/B/C headers get \\appendix + letter-based renumbering
+     instead of literal "Appendix X." text (redundant with LaTeX's own
+     appendix lettering).
+  4. Abstract section is split out into TMLR's \\begin{abstract}...\\end{abstract}
+     environment; everything else becomes the document body.
+  5. Assembled into the official tmlr.sty shell, author block omitted
+     (double-blind requirement -- non-anonymous submissions are rejected
+     without review).
+  6. Non-ASCII math symbols (approx, minus, sigma, times, arrow, neq,
+     plusminus, superscripts) substituted with proper LaTeX commands --
+     plain pdfLaTeX with only inputenc cannot render them directly.
+  7. Pandoc's \\tightlist macro (used by compact markdown lists) is
+     undefined outside pandoc's own template; a standard definition is
+     added to the preamble.
+
+Run: `python3 build_tmlr_main.py` from this directory, then
+`pdflatex -interaction=nonstopmode main.tex` (run twice, for
+cross-references) to produce main.pdf.
 """
+import re
+import subprocess
 from pathlib import Path
 
-abstract = Path("abstract_content.tex").read_text()
-body = Path("body_content.tex").read_text()
+SRC_PAPER = "../docs/paper.md"
 
-TITLE = r"Sequential Coherence, Not Temporal Direction: A Controlled Replication and Extension of Order-Sensitivity Effects in From-Scratch Transformers"
 
-doc = f"""\\documentclass[10pt]{{article}} % For LaTeX2e
+def strip_heading_number_prefix(match):
+    cmd, title = match.group(1), match.group(2)
+    title = re.sub(r'^\d+(\.\d+)*\.?\s+', '', title)
+    return f'\\{cmd}{{{title}}}'
+
+
+def main():
+    # Step 1: pandoc conversion
+    subprocess.run(
+        ["pandoc", SRC_PAPER, "-o", "paper_raw.tex",
+         "--from", "markdown", "--to", "latex", "--wrap=preserve",
+         "--shift-heading-level-by=-1"],
+        check=True,
+    )
+    text = Path("paper_raw.tex").read_text()
+
+    # Step 2: strip manual numeric prefixes from section/subsection titles
+    text = re.sub(r'\\(section|subsection)\{([^}]*)\}', strip_heading_number_prefix, text)
+
+    # Step 3: fix appendix headers to use LaTeX's own lettered numbering
+    text = text.replace(
+        r'\section{Appendix A. Corpus Construction Iteration History}',
+        r'\appendix\section{Corpus Construction Iteration History}')
+    text = text.replace(
+        r'\section{Appendix B. Revision Log (v1 → v2 content; v2 → v3 formatting)}',
+        r'\section{Revision Log (v1 to v2 content; v2 to v3 formatting)}')
+    text = text.replace(
+        r'\section{Appendix C. Reproducibility Notes}',
+        r'\section{Reproducibility Notes}')
+
+    # Step 4: split abstract from body
+    m = re.search(
+        r'\\hypertarget\{abstract\}\{%\n\\section\{Abstract\}\\label\{abstract\}\}\n\n(.*?)\n\n\\hypertarget\{introduction\}',
+        text, re.DOTALL)
+    abstract = m.group(1)
+    body = text[m.end() - len('\\hypertarget{introduction}'):]
+
+    # Step 6 substitutions (applied to both abstract and body)
+    replacements = [
+        ("≈", r"$\approx$"), ("−", "-"), ("²", r"$^2$"), ("×", r"$\times$"),
+        ("σ", r"$\sigma$"), ("→", r"$\rightarrow$"), ("≠", r"$\neq$"),
+        ("±", r"$\pm$"), ("⁻²⁹", r"$^{-29}$"), ("⁻⁹", r"$^{-9}$"),
+    ]
+    for old, new in replacements:
+        abstract = abstract.replace(old, new)
+        body = body.replace(old, new)
+
+    TITLE = r"Sequential Coherence, Not Temporal Direction: A Controlled Replication and Extension of Order-Sensitivity Effects in From-Scratch Transformers"
+
+    doc = f"""\\documentclass[10pt]{{article}} % For LaTeX2e
 \\usepackage[utf8]{{inputenc}}
 \\usepackage{{tmlr}}
 % ANONYMOUS SUBMISSION: do not add [accepted] or [preprint] here until
@@ -27,7 +98,7 @@ doc = f"""\\documentclass[10pt]{{article}} % For LaTeX2e
 \\usepackage{{booktabs}}
 \\usepackage{{longtable}}
 
-% Pandoc's compact-list macro, undefined by default outside pandoc's own template
+% Step 7: pandoc's compact-list macro, undefined outside pandoc's own template
 \\providecommand{{\\tightlist}}{{%
   \\setlength{{\\itemsep}}{{0pt}}\\setlength{{\\parskip}}{{0pt}}}}
 
@@ -51,5 +122,18 @@ doc = f"""\\documentclass[10pt]{{article}} % For LaTeX2e
 \\end{{document}}
 """
 
-Path("main_assembled.tex").write_text(doc)
-print("wrote main_assembled.tex,", len(doc), "chars")
+    Path("main.tex").write_text(doc)
+    Path("paper_raw.tex").unlink()
+    print("wrote main.tex,", len(doc), "chars")
+
+    # Sanity check: no leftover non-ASCII, no doubled section numbers
+    non_ascii = sorted(set(c for c in doc if ord(c) > 127))
+    if non_ascii:
+        print("WARNING: non-ASCII characters remain:", non_ascii)
+    dupes = re.findall(r'\\(?:sub)?section\{(\d+(?:\.\d+)?)\s+\1\b', doc)
+    if dupes:
+        print("WARNING: possible doubled section numbers:", dupes)
+
+
+if __name__ == "__main__":
+    main()
