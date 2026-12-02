@@ -116,3 +116,9 @@ replications, and disagreements are genuinely welcome — please open an
 issue rather than assuming good faith wasn't already attempted; see
 [`docs/paper.md`](docs/paper.md) Appendix B for what "we found a mistake and
 fixed it in public" looks like here.
+
+## License
+
+This repository is released under the MIT license (see [`LICENSE`](LICENSE)), except the paper style
+files `tmlr-submission/fancyhdr.sty`, `tmlr-submission/tmlr.sty` and `tmlr-submission/tmlr.bst`.
+Those are third-party files and follow their own original terms.
