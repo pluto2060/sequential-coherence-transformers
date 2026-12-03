@@ -122,3 +122,8 @@ fixed it in public" looks like here.
 This repository is released under the MIT license (see [`LICENSE`](LICENSE)), except the paper style
 files `tmlr-submission/fancyhdr.sty`, `tmlr-submission/tmlr.sty` and `tmlr-submission/tmlr.bst`.
 Those are third-party files and follow their own original terms.
+
+`tmlr-submission/tmlr.sty` is an unmodified copy from
+[JmlrOrg/tmlr-style-file](https://github.com/JmlrOrg/tmlr-style-file) (commit `7bf90ef`). That repository is
+licensed under Apache-2.0, and a copy of its license is in [`tmlr-submission/LICENSE.tmlr-style-file`](tmlr-submission/LICENSE.tmlr-style-file).
+The header of the file says it was adapted from earlier ICLR and JMLR style files; the terms of those were not traced.
